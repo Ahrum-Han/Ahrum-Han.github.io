@@ -166,6 +166,7 @@
   .items li em { font-style: normal; font-weight: 400; color: var(--dim); }
   .items.plain li { grid-template-columns: minmax(0, 1fr); }
   .items.press li { grid-template-columns: 44px minmax(0, 1fr); }
+  .items.tight li { padding: clamp(3px, .62vh, 9px) 0; }
   .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: clamp(16px, 2.6vh, 26px); }
   .pair img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 
@@ -176,6 +177,11 @@
   .video .play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #fff; }
   .video .play::after { content: ""; position: absolute; left: 31px; top: 24px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent #161616; }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .main .video { margin-top: clamp(16px, 2.8vh, 28px); margin-bottom: 12px; }
+  .video.small { width: min(100%, calc(28vh * 16 / 9)); }
+  .video.small .play { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+  .video.small .play::after { left: 24px; top: 18px; border-width: 11px 0 11px 17px; }
+  .vcap { color: var(--dim); }
 
   /* 기록: 한 칸으로 넓게 */
   .scene.wide .main { grid-column: 1 / -1; align-self: end; }
@@ -190,9 +196,9 @@
   .hero {
     --fg: var(--ink); --line: rgba(10, 13, 17, .24); --dim: rgba(10, 13, 17, .7); --hl: #1b3bff; --bar-bg: rgba(185, 192, 204, .55);
     grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
-    background: rgb(185, 192, 204) url("assets/cover-bg.png") 0 var(--bar) / 100% calc(100% - var(--bar)) no-repeat;
+    background: rgb(185, 192, 204) url("assets/cover-bg.png") 0 var(--bar) / 100% calc((100% - var(--bar)) * 1.14) no-repeat;
   }
-  .hero .photo { position: absolute; top: var(--bar); right: 0; bottom: 0; aspect-ratio: 2 / 3; max-width: 52vw; }
+  .hero .photo { position: absolute; top: var(--bar); right: 0; height: calc((100% - var(--bar)) * 1.14); aspect-ratio: 2 / 3; max-width: 52vw; }
   .hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%), linear-gradient(180deg, transparent 0%, #000 9%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 6%), linear-gradient(180deg, transparent 0%, #000 9%); mask-composite: intersect; }
   .hero .text { position: relative; z-index: 2; width: min(100%, 43vw); align-self: end; }
   .who { display: flex; align-items: baseline; gap: 14px; }
@@ -264,6 +270,7 @@
     .rows.career .row { grid-template-columns: 96px minmax(0, 1fr); }
     .rows.career .tag { grid-column: 2; text-align: left; white-space: normal; }
     .cols { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
+    .video.small { width: 100%; }
     .list-head { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
     .list-head h2 { font-size: clamp(32px, 9vw, 60px); }
     .items, .items.three { grid-template-columns: minmax(0, 1fr); margin-top: 26px; }
@@ -300,7 +307,7 @@
     <a href="#how">일하는 방식</a>
     <a href="#contact">연락</a>
   </nav>
-  <span class="count cap"><b id="now-n">01</b> / <span id="all-n">17</span></span>
+  <span class="count cap"><b id="now-n">01</b> / <span id="all-n">15</span></span>
   <span class="track"><i id="fill"></i></span>
 </header>
 
@@ -486,18 +493,23 @@
   </div>
 </section>
 
-<!-- 개로만족 · 언론 보도 -->
-<section class="scene maroon list" data-nav="work">
+<!-- 개로만족 · 언론 · 방송 보도 -->
+<section class="scene black" data-nav="work">
   <div class="meta">
-    <div><p class="cap">05 · 개로만족 · 언론 보도</p><p class="word">PRESS</p></div>
+    <div><p class="cap">05 · 개로만족 · 언론 · 방송 보도</p><p class="word">PRESS</p></div>
     <p class="cap right">2020 — 2022</p>
   </div>
   <div class="main">
-    <div class="list-head">
-      <h2>언론이 먼저<br>찾아왔어요.</h2>
-      <p class="story">홍보비를 쓴 적은 없어요. 할머니 셰프가 만드는 강아지 간식이라는 이야기를 보고, 언론사에서 먼저 기획 기사와 방송을 제안해 주셨습니다. 그때마다 우리 제품과 브랜드를 설명하면서 이야기하는 법을 배웠어요.</p>
-    </div>
-    <div class="items press">
+    <h2>언론 · 방송<br>보도.</h2>
+    <p class="story">할머니 셰프가 만드는 강아지 간식이라는 컨셉에 많은 곳에서 주목해주셨어요.<br>이때 우리의 제품과 브랜드를 소개하고 이야기하는 법을 배웠습니다.</p>
+    <button class="video small" type="button" data-yt="8yPUZSuxDJk" aria-label="스브스뉴스 영상 재생">
+      <img src="https://i.ytimg.com/vi/8yPUZSuxDJk/maxresdefault.jpg" alt="스브스뉴스 영상 첫 장면" loading="lazy">
+      <span class="play" aria-hidden="true"></span>
+    </button>
+    <p class="cap vcap">SBS 스브스뉴스 · 2021.02.28 · 조회 28만 회 이상</p>
+  </div>
+  <div class="side">
+    <div class="items one press tight">
       <ul>
         <li><span class="cap">2022</span><p><b>영종뉴스</b>'개로만족'의 새로운 도약, 노인인력개발센터와 인수계약 체결</p></li>
         <li><span class="cap">2022</span><p><b>중기이코노미</b>'펫푸드 셰프'라는 여성 시니어 직업을 만들다</p></li>
@@ -507,8 +519,6 @@
         <li><span class="cap">2021</span><p><b>SBS 스브스뉴스</b>"손주 간식 만들던 할머니들이 갖게 된 새 직업의 정체"</p></li>
         <li><span class="cap">2021</span><p><b>매일경제</b>"70대 어르신 직원분들과 '케미' 덕에 회사 20배로 키웠죠"</p></li>
         <li><span class="cap">2021</span><p><b>중앙일보 소년중앙</b>우리는 모두 예비 노인, 노인 문제가 '노인만의' 문제일까요?</p></li>
-      </ul>
-      <ul>
         <li><span class="cap">2021</span><p><b>조선일보 더나은미래</b>잘나가는 소셜벤처 대표들의 공통점은 '인액터스'</p></li>
         <li><span class="cap">2021</span><p><b>오마이뉴스</b>사장은 스물넷, 직원은 70대... 이런 기업이 있습니다</p></li>
         <li><span class="cap">2021</span><p><b>단대신문</b>소자본으로 일궈낸 소셜벤처의 비결</p></li>
@@ -518,29 +528,6 @@
         <li><span class="cap">2020</span><p><b>머니투데이</b>[남기자의 체헐리즘] 72세 할머니 통장에, '첫 월급'이 들어왔다</p></li>
         <li><span class="cap">2020</span><p><b>SK SOVAC 2020</b>사회혁신인재 사업 방송 출연</p></li>
       </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 개로만족 · 스브스뉴스 -->
-<section class="scene black" data-nav="work">
-  <div class="meta">
-    <div><p class="cap">05 · 개로만족 · 방송</p><p class="word">ON AIR</p></div>
-    <p class="cap right">2021.02.28</p>
-  </div>
-  <div class="main">
-    <h2>스브스뉴스가<br>담아 간 하루.</h2>
-    <p class="story">할머니 셰프님들이 간식을 만드는 주방과 제 인터뷰가 영상에 담겼어요. 광고가 아닌데도 28만 번 넘게 재생됐고, 댓글에는 이런 일자리가 더 많아지면 좋겠다는 응원이 많았습니다. 우리가 하려던 이야기를 가장 잘 전해 준 영상이에요.</p>
-  </div>
-  <div class="side">
-    <button class="video" type="button" data-yt="8yPUZSuxDJk" aria-label="스브스뉴스 영상 재생">
-      <img src="https://i.ytimg.com/vi/8yPUZSuxDJk/maxresdefault.jpg" alt="스브스뉴스 영상 첫 장면" loading="lazy">
-      <span class="play" aria-hidden="true"></span>
-    </button>
-    <div class="facts">
-      <div class="fact"><span class="cap">Title</span><strong>손주 간식 만들던 할머니들이 갖게 된 새 직업의 정체</strong></div>
-      <div class="fact"><span class="cap">Channel</span><strong>SBS 스브스뉴스</strong></div>
-      <div class="fact"><span class="cap">Views</span><strong>28만 회 이상</strong></div>
     </div>
   </div>
 </section>
@@ -686,32 +673,10 @@
   </div>
 </section>
 
-<!-- 학력과 언어 -->
-<section class="scene" id="record" data-nav="how">
-  <div class="meta">
-    <div><p class="cap">09 · 학력과 언어</p><p class="word">BASICS</p></div>
-  </div>
-  <div class="main">
-    <h2>학력과 언어.</h2>
-  </div>
-  <div class="side">
-    <div class="items one">
-      <ul>
-        <li><span class="cap">2018-2023</span><p>한국외국어대학교 <em>스칸디나비아어과 · 경영학과</em></p></li>
-        <li><span class="cap">2014-2017</span><p>대일외국어고등학교 <em>중국어과</em></p></li>
-        <li><span class="cap">English</span><p>업무 소통 가능 <em>OPIc AL</em></p></li>
-        <li><span class="cap">Swedish</span><p>초급</p></li>
-        <li><span class="cap">Chinese</span><p>초급</p></li>
-        <li><span class="cap">GAIQ</span><p>Google Analytics Individual Qualification</p></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <!-- 연락 -->
 <section class="scene end" id="contact" data-nav="contact">
   <div class="meta">
-    <div><p class="cap">10 · 연락</p><p class="word">WAVE</p></div>
+    <div><p class="cap">09 · 연락</p><p class="word">WAVE</p></div>
     <p class="cap right">@wave-liker</p>
   </div>
   <div class="main">
