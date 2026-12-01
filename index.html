@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>한아름 · Areum Han</title>
-<meta name="description" content="새 서비스를 처음부터 만들어 내놓습니다. 스타트업을 창업해 매각했고, 지금은 네이버에서 새 서비스를 만들고 있어요.">
+<meta name="description" content="사용자가 궁금해서, 직접 만나고 직접 만들어 봅니다. 네이버에서 카페와 라운지를 기획했고, 지금은 새 서비스를 만드는 팀에서 일해요.">
 <meta property="og:title" content="한아름 · Areum Han">
-<meta property="og:description" content="새 서비스를 처음부터 만들어 내놓습니다.">
+<meta property="og:description" content="사용자가 궁금해서, 직접 만나고 직접 만들어 봅니다.">
 <meta property="og:type" content="profile">
-<meta property="og:image" content="assets/wave.jpg">
+<meta property="og:image" content="https://ahrum-han.github.io/assets/wave.jpg">
 <meta name="theme-color" content="#0a0d11">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,7 +143,7 @@
   .row .n { color: var(--dim); font-variant-numeric: tabular-nums; grid-row: span 2; }
   .row h3 { font-size: clamp(17px, 1.42vw, 24px); font-weight: 600; letter-spacing: -.035em; line-height: 1.35; }
   .row p { grid-column: 2; font-size: clamp(14px, 1.02vw, 16.5px); color: var(--dim); letter-spacing: -.015em; line-height: 1.5; }
-  .rows.career .row { grid-template-columns: 64px minmax(0, 1fr) auto; padding: clamp(11px, 1.7vh, 16px) 0; }
+  .rows.career .row { grid-template-columns: 112px minmax(0, 1fr) auto; padding: clamp(11px, 1.7vh, 16px) 0; }
   .rows.career .n { grid-row: auto; }
   .rows.career .tag { color: var(--dim); text-align: right; white-space: nowrap; }
 
@@ -156,23 +156,30 @@
   .cols li span { display: block; margin-top: 3px; font-size: clamp(12px, .82vw, 13.5px); font-weight: 400; color: var(--dim); letter-spacing: 0; }
 
   /* ---------- hero ---------- */
-  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-content: end; }
-  .hero .photo { position: absolute; top: var(--bar); right: 0; bottom: 0; width: 52vw; }
-  .hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; filter: grayscale(1) contrast(1.06); }
-  .hero .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 0%, rgba(10, 13, 17, .55) 24%, rgba(10, 13, 17, 0) 58%); }
-  .hero .text { position: relative; z-index: 2; max-width: 58vw; align-self: end; }
-  .hero .kind { color: var(--hl); }
-  .hero h1 { margin-top: 20px; font-size: clamp(46px, 7.5vw, 150px); font-weight: 400; line-height: 1; letter-spacing: -.07em; }
-  .hero h1 span { display: block; }
-  .who { margin-top: clamp(20px, 3.4vh, 34px); display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; }
-  .who b { font-size: 21px; font-weight: 700; letter-spacing: -.03em; }
-  .who .cap { color: var(--hl); }
-  .stats { margin-top: clamp(28px, 6vh, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; border-top: 1px solid var(--line); }
-  .stats li { padding: clamp(16px, 2.6vh, 26px) 18px 0 0; }
-  .stats li + li { padding-left: 20px; border-left: 1px solid var(--line); }
-  .stats b { display: block; font-family: var(--en); font-stretch: 108%; font-weight: 800; font-size: clamp(30px, 3.4vw, 54px); line-height: 1; letter-spacing: -.05em; }
-  .stats b small { font-family: var(--kr); font-size: .62em; font-weight: 700; letter-spacing: -.04em; margin-left: 2px; }
-  .stats span { display: block; margin-top: 10px; font-size: 13px; color: var(--dim); line-height: 1.45; }
+  /* 사진 배경색에 맞춘 밝은 표지 */
+  .hero {
+    --fg: var(--ink); --line: rgba(10, 13, 17, .2); --dim: rgba(10, 13, 17, .56); --hl: #1b3bff;
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+    background: linear-gradient(180deg, #d3d9e2 0%, #cbd0db 48%, #aeb4c0 100%);
+  }
+  .hero .photo { position: absolute; top: var(--bar); right: 0; bottom: 0; width: 50vw; }
+  .hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
+  .hero .text { position: relative; z-index: 2; width: min(100%, 43vw); align-self: end; }
+  .who { display: flex; align-items: baseline; gap: 14px; }
+  .who b { font-size: clamp(30px, 3vw, 54px); font-weight: 700; letter-spacing: -.045em; line-height: 1.1; }
+  .who span { font-size: clamp(15px, 1.2vw, 20px); font-weight: 500; color: var(--dim); }
+  .say { margin-top: clamp(14px, 2.4vh, 24px); font-size: clamp(20px, 2vw, 36px); font-weight: 400; line-height: 1.34; letter-spacing: -.045em; }
+  .bio { margin-top: clamp(10px, 1.8vh, 18px); max-width: 31em; font-size: clamp(14.5px, 1.08vw, 18px); line-height: 1.66; letter-spacing: -.02em; color: var(--dim); }
+  .toc { margin-top: clamp(22px, 4.4vh, 52px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: clamp(20px, 2.6vw, 44px); border-top: 1px solid var(--line); }
+  .toc a { display: flex; align-items: baseline; gap: 14px; padding: clamp(7px, 1.25vh, 12px) 0; border-bottom: 1px solid var(--line); font-size: clamp(14px, 1.06vw, 17.5px); font-weight: 600; letter-spacing: -.03em; transition: padding .25s var(--ease), color .2s; }
+  .toc a .cap { color: var(--dim); font-size: clamp(10.5px, .7vw, 13px); font-variant-numeric: tabular-nums; }
+  .toc a::after { content: "→"; margin-left: auto; font-family: var(--en); opacity: 0; transition: opacity .2s; }
+  .toc a:hover, .toc a:focus-visible { padding-left: 8px; color: var(--hl); }
+  .toc a:hover::after, .toc a:focus-visible::after { opacity: 1; }
+  .reach { margin-top: clamp(14px, 2.4vh, 24px); display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .reach a { color: var(--fg); border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color .2s, color .2s; }
+  .reach a::after { content: " ↗"; }
+  .reach a:hover, .reach a:focus-visible { color: var(--hl); border-color: var(--hl); }
 
   /* ---------- gate ---------- */
   .gate .out { background: #fff; color: #1b3bff; border-color: #fff; }
@@ -230,19 +237,19 @@
     .shot.fit { aspect-ratio: auto; }
     .shot.fit img { height: auto; max-height: 44vh; width: auto; max-width: 100%; }
     .fact { grid-template-columns: minmax(84px, 28%) 1fr; }
-    .rows.career .row { grid-template-columns: 54px minmax(0, 1fr); }
+    .rows.career .row { grid-template-columns: 96px minmax(0, 1fr); }
     .rows.career .tag { grid-column: 2; text-align: left; white-space: normal; }
     .cols { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
 
-    .hero { align-content: start; padding-top: var(--bar); }
-    .hero .photo { position: relative; top: auto; right: auto; bottom: auto; width: auto; margin: 0 calc(var(--px) * -1); height: 52svh; min-height: 300px; }
-    .hero .photo img { object-position: 50% 16%; }
-    .hero .photo::after { background: linear-gradient(180deg, rgba(10, 13, 17, 0) 45%, var(--ink) 100%); }
-    .hero .text { max-width: none; margin-top: -64px; align-self: start; }
-    .hero h1 { font-size: clamp(44px, 12.6vw, 96px); }
-    .stats li { padding-right: 10px; }
-    .stats li + li { padding-left: 12px; }
-    .stats span { font-size: 12px; }
+    .hero { align-content: start; padding-top: var(--bar); background: #cbd0db; }
+    .hero .photo { position: relative; top: auto; right: auto; bottom: auto; width: auto; margin: 0 calc(var(--px) * -1); height: 46svh; min-height: 280px; }
+    .hero .photo img { object-position: 50% 24%; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+    .hero .text { width: auto; margin-top: -18px; align-self: start; }
+    .who b { font-size: 32px; }
+    .say { font-size: 21px; }
+    .bio { font-size: 15px; }
+    .toc { column-gap: 18px; }
+    .toc a { font-size: 14.5px; gap: 10px; padding: 9px 0; }
 
     .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); padding: var(--bar) 0 0; row-gap: 0; }
     .strip figcaption { padding: 40px 14px 14px; }
@@ -277,14 +284,25 @@
   <!-- 사진: assets/profile.jpg 를 바꿔 넣으면 됩니다. 파일이 없으면 이 칸은 사라집니다. -->
   <figure class="photo"><img src="assets/profile.jpg" alt="한아름" onerror="this.closest('.photo').remove()"></figure>
   <div class="text">
-    <p class="cap kind">Founder · Product Manager</p>
-    <h1><span>새 서비스를</span><span>처음부터 만들어</span><span>내놓습니다.</span></h1>
-    <p class="who"><b>한아름</b><span class="cap">Areum Han · NAVER</span></p>
-    <ul class="stats">
-      <li><b>13<small>명</small></b><span>3명에서 시작한 창업 팀</span></li>
-      <li><b>2<small>개월</small></b><span>새 커뮤니티 MVP 출시까지</span></li>
-      <li><b>70<small>명</small></b><span>AI 스터디를 함께한 기획자</span></li>
-    </ul>
+    <h1 class="who"><b>한아름</b><span>네이버</span></h1>
+    <p class="say">사용자가 궁금해서, 직접 만나고 직접 만들어 봅니다.</p>
+    <p class="bio">네이버에서 카페와 라운지를 기획했고, 지금은 새 서비스를 만드는 팀에서 일해요. 그 전에는 대학생 때 창업한 개로만족을 3년 반 운영하고 매각했습니다.</p>
+    <nav class="toc" aria-label="목차">
+      <a href="#about"><span class="cap">01</span>소개</a>
+      <a href="#now"><span class="cap">02</span>요즘</a>
+      <a href="#work"><span class="cap">03</span>네이버 카페</a>
+      <a href="#lounge"><span class="cap">04</span>네이버 라운지</a>
+      <a href="#gaero"><span class="cap">05</span>개로만족</a>
+      <a href="#how"><span class="cap">06</span>일하는 방식</a>
+      <a href="#ai"><span class="cap">07</span>AI로 일하기</a>
+      <a href="#with"><span class="cap">08</span>함께 일한 분들</a>
+      <a href="#record"><span class="cap">09</span>기록</a>
+      <a href="#contact"><span class="cap">10</span>연락</a>
+    </nav>
+    <p class="reach">
+      <a class="cap" href="https://www.linkedin.com/in/areumh/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="cap" href="mailto:jessyhan3295@naver.com">Email</a>
+    </p>
   </div>
 </section>
 
@@ -300,10 +318,10 @@
   </div>
   <div class="side">
     <div class="rows career">
-      <div class="row"><span class="cap n">2026</span><h3>네이버 New Product Lab TF</h3><span class="cap tag">TF Lead</span></div>
-      <div class="row"><span class="cap n">2024</span><h3>네이버 카페 · 커뮤니티</h3><span class="cap tag">Product Manager</span></div>
-      <div class="row"><span class="cap n">2023</span><h3>네이버 MY플레이스 · 지도</h3><span class="cap tag">Product Manager</span></div>
-      <div class="row"><span class="cap n">2019</span><h3>개로만족</h3><span class="cap tag">Founder, CEO</span></div>
+      <div class="row"><span class="cap n">2019-2022</span><h3>개로만족</h3><span class="cap tag">Founder, CEO</span></div>
+      <div class="row"><span class="cap n">2023-2024</span><h3>네이버 MY플레이스 · 지도</h3><span class="cap tag">Product Manager</span></div>
+      <div class="row"><span class="cap n">2024-2026</span><h3>네이버 카페 · 라운지</h3><span class="cap tag">Product Manager</span></div>
+      <div class="row"><span class="cap n">2026-</span><h3>네이버 New Product Lab TF</h3><span class="cap tag">Lead</span></div>
     </div>
   </div>
 </section>
@@ -359,7 +377,7 @@
 </section>
 
 <!-- 네이버 라운지 -->
-<section class="scene purple" data-nav="work">
+<section class="scene purple" id="lounge" data-nav="work">
   <div class="meta">
     <div><p class="cap">04 · 네이버 라운지</p><p class="word">LOUNGE</p></div>
     <p class="cap right">2025.02 — 2025.09</p>
@@ -384,7 +402,7 @@
 </section>
 
 <!-- 개로만족 -->
-<section class="scene maroon" data-nav="work">
+<section class="scene maroon" id="gaero" data-nav="work">
   <div class="meta">
     <div><p class="cap">05 · 개로만족</p><p class="word">A to Z</p></div>
     <div class="right"><img src="assets/gm-logo.png" alt="개로만족 로고" loading="lazy"><p class="cap">2019.03 — 2022.09</p></div>
@@ -436,7 +454,7 @@
 </section>
 
 <!-- AI로 일하기 -->
-<section class="scene" data-nav="how">
+<section class="scene" id="ai" data-nav="how">
   <div class="meta">
     <div><p class="cap">07 · 일하는 방식 · AI</p><p class="word">AI</p></div>
     <p class="cap right">2026</p>
@@ -456,7 +474,7 @@
 </section>
 
 <!-- 함께 일한 분들 -->
-<section class="scene light" data-nav="how">
+<section class="scene light" id="with" data-nav="how">
   <div class="meta">
     <div><p class="cap">08 · 함께 일한 분들</p><p class="word">WITH</p></div>
     <p class="cap right">사내 동료 평가 · 사이드 프로젝트 회고에서</p>
@@ -476,7 +494,7 @@
 </section>
 
 <!-- 기록 -->
-<section class="scene wide" data-nav="how">
+<section class="scene wide" id="record" data-nav="how">
   <div class="meta">
     <div><p class="cap">09 · 기록</p><p class="word">MORE</p></div>
   </div>
@@ -553,7 +571,7 @@
   function setActive(i) {
     nowN.textContent = String(i + 1).padStart(2, "0");
     fill.style.width = ((i + 1) / scenes.length * 100) + "%";
-    var light = scenes[i].classList.contains("light");
+    var light = scenes[i].classList.contains("light") || scenes[i].classList.contains("hero");
     bar.style.setProperty("--hl", light ? "#9db9ff" : (getComputedStyle(scenes[i]).getPropertyValue("--hl").trim() || "#9db9ff"));
     var key = scenes[i].getAttribute("data-nav");
     links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + key); });
