@@ -46,7 +46,7 @@
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
   ::selection { background: #1b3bff; color: #fff; }
 
-  /* 작은 영문 라벨 공통 */
+  /* 작은 라벨 공통 */
   .cap {
     font-family: var(--en);
     font-stretch: 112%;
@@ -81,10 +81,12 @@
     --bg: var(--ink); --fg: #fff; --line: rgba(255, 255, 255, .2); --dim: rgba(255, 255, 255, .62); --hl: #9db9ff;
     position: relative;
     min-height: 100vh; min-height: 100svh;
-    padding: calc(var(--bar) + clamp(26px, 4vh, 40px)) var(--px) clamp(28px, 4.4vh, 44px);
+    padding: calc(var(--bar) + clamp(24px, 3.6vh, 38px)) var(--px) clamp(30px, 5vh, 52px);
     display: grid;
-    grid-template-columns: minmax(0, 31fr) minmax(0, 69fr);
-    column-gap: clamp(24px, 4vw, 72px);
+    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: clamp(32px, 6.5vw, 130px);
+    row-gap: clamp(20px, 3vh, 32px);
     background: var(--bg);
     color: var(--fg);
     overflow: hidden;
@@ -95,75 +97,75 @@
   .scene.blue   { --bg: #1b3bff; --line: rgba(255, 255, 255, .3); --dim: rgba(255, 255, 255, .74); --hl: #fff; }
   .scene.purple { --bg: #42368b; --line: rgba(255, 255, 255, .26); --dim: rgba(255, 255, 255, .7); --hl: #d6ceff; }
   .scene.black  { --bg: #161616; --hl: #19e68c; }
-  .scene.green  { --bg: #339a57; --line: rgba(255, 255, 255, .32); --dim: rgba(255, 255, 255, .8); --hl: #e9f7c4; }
   .scene.maroon { --bg: #6c252b; --line: rgba(255, 255, 255, .26); --dim: rgba(255, 255, 255, .72); --hl: #ffd2c2; }
-  .scene.shot3 { grid-template-columns: minmax(0, 23fr) minmax(0, 45fr) minmax(0, 32fr); }
-  .scene.shot3 .word { font-size: clamp(44px, 4.6vw, 104px); }
-  .scene.shot3 .year { font-size: clamp(56px, 7vw, 150px); }
-  .scene.shot3 h2 { font-size: clamp(34px, 3.9vw, 72px); }
 
-  .rail { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-  .rail .cap { color: var(--dim); }
-  .year {
+  /* 위쪽 한 줄: 번호 + 작은 영문 단어 / 기간 */
+  .meta { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .meta .cap { color: var(--dim); }
+  .word {
+    margin-top: 10px;
     font-family: var(--en); font-stretch: 108%; font-weight: 800;
-    font-size: clamp(64px, 9.6vw, 190px); line-height: .86; letter-spacing: -.065em;
-    margin-left: -.04em; white-space: nowrap;
+    font-size: clamp(26px, 2.9vw, 56px); line-height: 1; letter-spacing: -.045em;
+    color: var(--hl);
+    white-space: nowrap;
   }
-  .content { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
-  .kind { color: var(--hl); }
+  .meta .right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .meta .right img { height: clamp(48px, 7.6vh, 76px); width: auto; }
+
+  /* 아래쪽 두 칸: 왼쪽 제목 + 줄글 / 오른쪽 그림 + 표 */
+  .main, .side { align-self: end; min-width: 0; }
+  .side { display: flex; flex-direction: column; }
   h2 {
-    margin-top: 14px;
-    font-size: clamp(38px, 4.5vw, 84px);
+    font-size: clamp(38px, 4.7vw, 88px);
     font-weight: 400;
-    line-height: 1.04;
+    line-height: 1.05;
     letter-spacing: -.06em;
   }
-  .lead { margin-top: clamp(14px, 2.2vh, 22px); max-width: 33em; font-size: clamp(15.5px, 1.25vw, 21px); line-height: 1.55; letter-spacing: -.02em; color: var(--dim); }
-  .story { margin-top: clamp(14px, 2.2vh, 22px); max-width: 34em; font-size: clamp(15.5px, 1.18vw, 20px); line-height: 1.62; letter-spacing: -.02em; opacity: .9; }
-  .story.big { max-width: 30em; font-size: clamp(17px, 1.55vw, 26px); line-height: 1.56; opacity: 1; }
-  .facts { margin-top: clamp(20px, 3.6vh, 40px); border-bottom: 1px solid var(--line); }
-  .fact { display: grid; grid-template-columns: minmax(96px, 28%) 1fr; gap: 16px; align-items: baseline; padding: clamp(11px, 1.7vh, 17px) 0; border-top: 1px solid var(--line); }
-  .fact span { color: var(--dim); font-size: clamp(10.5px, .72vw, 14px); }
-  .fact strong { font-weight: 500; font-size: clamp(15.5px, 1.3vw, 21px); letter-spacing: -.025em; line-height: 1.4; }
-  .more-links { margin-top: clamp(16px, 2.6vh, 24px); display: flex; flex-wrap: wrap; gap: 8px; }
+  .story { margin-top: clamp(18px, 3vh, 30px); max-width: 30em; font-size: clamp(15.5px, 1.24vw, 21px); line-height: 1.66; letter-spacing: -.02em; opacity: .92; }
+  .story.big { font-size: clamp(16.5px, 1.4vw, 24px); line-height: 1.6; opacity: 1; }
+  .more-links { margin-top: clamp(18px, 3vh, 28px); display: flex; flex-wrap: wrap; gap: 8px; }
   .out { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--fg); font-family: var(--kr); font-size: 12.5px; font-weight: 600; letter-spacing: .04em; transition: background .2s, color .2s; }
   .out::after { content: "↗"; font-family: var(--en); }
   .out:hover, .out:focus-visible { background: var(--fg); color: var(--bg); }
 
-  .shot { position: relative; min-width: 0; align-self: center; margin-right: calc(var(--px) * -1); height: min(66vh, 46vw); }
+  .shot { position: relative; height: clamp(170px, 35vh, 430px); margin-bottom: clamp(18px, 3vh, 30px); overflow: hidden; }
   .shot img { width: 100%; height: 100%; object-fit: cover; }
-  .shot.fit img { object-fit: contain; object-position: center; }
-  .shot.fit { margin-right: 0; }
-  .shot figcaption { position: absolute; left: 18px; bottom: 16px; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
-  .badge { position: absolute; top: calc(var(--bar) + clamp(26px, 4vh, 40px)); right: var(--px); z-index: 2; }
-  .badge img { height: clamp(52px, 8.4vh, 84px); width: auto; }
+  .shot.fit img { object-fit: contain; object-position: left center; }
+  .shot figcaption { position: absolute; left: 16px; bottom: 14px; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
 
-  /* 목록형 장면 */
-  .word { font-family: var(--en); font-stretch: 108%; font-weight: 800; font-size: clamp(54px, 6.7vw, 150px); line-height: .86; letter-spacing: -.06em; margin-left: -.04em; white-space: nowrap; }
-  .content.top { justify-content: flex-start; }
-  .rows { margin-top: clamp(22px, 4vh, 44px); border-bottom: 1px solid var(--line); }
-  .row { display: grid; grid-template-columns: 72px minmax(0, 1.2fr) minmax(0, 1.4fr); gap: 20px; align-items: baseline; padding: clamp(13px, 2.1vh, 22px) 0; border-top: 1px solid var(--line); }
-  .row .n { color: var(--dim); font-variant-numeric: tabular-nums; }
-  .row h3 { font-size: clamp(18px, 1.55vw, 26px); font-weight: 600; letter-spacing: -.035em; line-height: 1.3; }
-  .row p { font-size: clamp(14px, 1.05vw, 17px); color: var(--dim); letter-spacing: -.015em; line-height: 1.5; }
-  .rows.tagged .row { grid-template-columns: 72px minmax(0, 1.25fr) minmax(0, 1.35fr) 178px; }
-  .row .tag { color: var(--dim); text-align: right; white-space: nowrap; }
-  .rows.compact { margin-top: clamp(20px, 3.4vh, 36px); }
-  .rows.compact .row { grid-template-columns: 72px minmax(0, 1fr) auto; padding: clamp(9px, 1.4vh, 13px) 0; }
-  .rows.compact h3 { font-size: clamp(16px, 1.2vw, 20px); }
-  .row.now h3::after { content: "NOW"; font-family: var(--en); font-size: 10px; font-weight: 800; letter-spacing: .14em; margin-left: 10px; padding: 3px 7px; background: var(--hl); color: var(--bg); vertical-align: .35em; }
+  .facts { border-bottom: 1px solid var(--line); }
+  .fact { display: grid; grid-template-columns: minmax(96px, 26%) 1fr; gap: 16px; align-items: baseline; padding: clamp(11px, 1.7vh, 17px) 0; border-top: 1px solid var(--line); }
+  .fact span { color: var(--dim); font-size: clamp(10.5px, .72vw, 14px); }
+  .fact strong { font-weight: 500; font-size: clamp(15.5px, 1.22vw, 20px); letter-spacing: -.025em; line-height: 1.4; }
+
+  .rows { border-bottom: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 2px 16px; align-items: baseline; padding: clamp(12px, 1.9vh, 19px) 0; border-top: 1px solid var(--line); }
+  .row .n { color: var(--dim); font-variant-numeric: tabular-nums; grid-row: span 2; }
+  .row h3 { font-size: clamp(17px, 1.42vw, 24px); font-weight: 600; letter-spacing: -.035em; line-height: 1.35; }
+  .row p { grid-column: 2; font-size: clamp(14px, 1.02vw, 16.5px); color: var(--dim); letter-spacing: -.015em; line-height: 1.5; }
+  .rows.career .row { grid-template-columns: 64px minmax(0, 1fr) auto; padding: clamp(11px, 1.7vh, 16px) 0; }
+  .rows.career .n { grid-row: auto; }
+  .rows.career .tag { color: var(--dim); text-align: right; white-space: nowrap; }
+
+  /* 기록: 한 칸으로 넓게 */
+  .scene.wide .main { grid-column: 1 / -1; align-self: end; }
+  .cols { margin-top: clamp(22px, 4vh, 44px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3.4vw, 64px); }
+  .cols .kind { display: block; padding-bottom: 14px; color: var(--hl); }
+  .cols li { padding: clamp(9px, 1.5vh, 14px) 0; border-top: 1px solid var(--line); font-size: clamp(14px, 1.05vw, 17px); font-weight: 500; letter-spacing: -.025em; line-height: 1.4; }
+  .cols li:last-child { border-bottom: 1px solid var(--line); }
+  .cols li span { display: block; margin-top: 3px; font-size: clamp(12px, .82vw, 13.5px); font-weight: 400; color: var(--dim); letter-spacing: 0; }
 
   /* ---------- hero ---------- */
-  .hero { grid-template-columns: minmax(0, 1fr); align-content: end; }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-content: end; }
   .hero .photo { position: absolute; top: var(--bar); right: 0; bottom: 0; width: 52vw; }
   .hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; filter: grayscale(1) contrast(1.06); }
   .hero .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 0%, rgba(10, 13, 17, .55) 24%, rgba(10, 13, 17, 0) 58%); }
-  .hero .text { position: relative; z-index: 2; max-width: 58vw; }
+  .hero .text { position: relative; z-index: 2; max-width: 58vw; align-self: end; }
+  .hero .kind { color: var(--hl); }
   .hero h1 { margin-top: 20px; font-size: clamp(46px, 7.5vw, 150px); font-weight: 400; line-height: 1; letter-spacing: -.07em; }
   .hero h1 span { display: block; }
   .who { margin-top: clamp(20px, 3.4vh, 34px); display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; }
   .who b { font-size: 21px; font-weight: 700; letter-spacing: -.03em; }
-  .who span { font-size: 14.5px; color: var(--dim); }
   .who .cap { color: var(--hl); }
   .stats { margin-top: clamp(28px, 6vh, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; border-top: 1px solid var(--line); }
   .stats li { padding: clamp(16px, 2.6vh, 26px) 18px 0 0; }
@@ -173,26 +175,18 @@
   .stats span { display: block; margin-top: 10px; font-size: 13px; color: var(--dim); line-height: 1.45; }
 
   /* ---------- gate ---------- */
-  .gate { position: absolute; top: calc(var(--bar) + clamp(26px, 4vh, 40px)); right: var(--px); z-index: 3; text-align: right; }
   .gate .out { background: #fff; color: #1b3bff; border-color: #fff; }
   .gate .out:hover, .gate .out:focus-visible { background: var(--ink); color: #fff; border-color: var(--ink); }
   .gate p { margin-top: 10px; font-size: 13px; }
 
   /* ---------- photo strip ---------- */
-  .strip { padding: var(--bar) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; }
+  .strip { padding: var(--bar) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
   .strip figure { position: relative; overflow: hidden; min-height: 0; }
   .strip img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
   .strip figure:hover img { transform: scale(1.05); }
   .strip figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 20px 20px; background: linear-gradient(transparent, rgba(0, 0, 0, .62)); color: #fff; }
   .strip figcaption b { display: block; margin-top: 6px; font-size: 17px; font-weight: 600; letter-spacing: -.03em; }
   .strip figcaption .cap { color: rgba(255, 255, 255, .78); }
-
-  /* ---------- record ---------- */
-  .cols { margin-top: clamp(22px, 4vh, 44px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 2.6vw, 44px); }
-  .cols .kind { display: block; padding-bottom: 14px; }
-  .cols li { padding: clamp(9px, 1.5vh, 14px) 0; border-top: 1px solid var(--line); font-size: clamp(14px, 1.05vw, 16.5px); font-weight: 500; letter-spacing: -.025em; line-height: 1.4; }
-  .cols li:last-child { border-bottom: 1px solid var(--line); }
-  .cols li span { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--dim); letter-spacing: 0; }
 
   /* ---------- contact ---------- */
   .end { --line: rgba(255, 255, 255, .28); --dim: rgba(255, 255, 255, .78); --hl: #bfe1ff; }
@@ -202,19 +196,19 @@
   .end .fact strong::after { content: "↗"; font-family: var(--en); }
   .end a.fact { transition: padding .25s var(--ease); }
   .end a.fact:hover, .end a.fact:focus-visible { padding-left: 12px; }
-  .foot { position: absolute; left: var(--px); right: var(--px); bottom: 14px; display: flex; justify-content: space-between; color: rgba(255, 255, 255, .5); }
+  .foot { position: absolute; left: var(--px); right: var(--px); bottom: 12px; display: flex; justify-content: space-between; color: rgba(255, 255, 255, .5); font-size: 10.5px; }
 
   /* ---------- reveal ---------- */
-  .js .scene .rail, .js .scene .content, .js .scene .shot, .js .scene .text, .js .scene .badge, .js .scene .gate, .js .strip figure {
-    opacity: 0; transform: translateY(22px);
+  .js .scene .meta, .js .scene .main, .js .scene .side, .js .scene .text, .js .strip figure {
+    opacity: 0; transform: translateY(20px);
     transition: opacity .8s var(--ease), transform .8s var(--ease);
   }
-  .js .scene .content, .js .scene .text { transition-delay: .08s; }
-  .js .scene .shot, .js .scene .badge, .js .scene .gate { transition-delay: .18s; }
+  .js .scene .main, .js .scene .text { transition-delay: .08s; }
+  .js .scene .side { transition-delay: .18s; }
   .js .strip figure:nth-child(2) { transition-delay: .07s; }
   .js .strip figure:nth-child(3) { transition-delay: .14s; }
   .js .strip figure:nth-child(4) { transition-delay: .21s; }
-  .js .scene.in .rail, .js .scene.in .content, .js .scene.in .shot, .js .scene.in .text, .js .scene.in .badge, .js .scene.in .gate, .js .strip.in figure { opacity: 1; transform: none; }
+  .js .scene.in .meta, .js .scene.in .main, .js .scene.in .side, .js .scene.in .text, .js .strip.in figure { opacity: 1; transform: none; }
 
   :focus-visible { outline: 2px solid var(--hl, #fff); outline-offset: 3px; }
 
@@ -227,44 +221,37 @@
   @media (max-width: 980px) {
     .bar nav { display: none; }
     .bar { grid-template-columns: 1fr auto; }
-    .scene, .scene.shot3 { grid-template-columns: minmax(0, 1fr); row-gap: clamp(22px, 4vh, 36px); align-content: start; padding-top: calc(var(--bar) + 26px); padding-bottom: 44px; }
-    .rail { flex-direction: column; justify-content: flex-start; gap: 10px; }
-    .rail .note { display: none; }
-    .year, .scene.shot3 .year { font-size: clamp(60px, 19vw, 132px); }
-    .word, .scene.shot3 .word { font-size: clamp(56px, 17vw, 120px); }
-    .scene.shot3 h2 { font-size: clamp(34px, 9.4vw, 64px); }
-    .content { justify-content: flex-start; }
-    h2 { font-size: clamp(34px, 9.4vw, 64px); }
-    .fact { grid-template-columns: minmax(88px, 30%) 1fr; }
-    .shot { order: 3; margin: 6px calc(var(--px) * -1) -44px; height: auto; aspect-ratio: 4 / 3; align-self: end; }
-    .shot.fit { margin: 6px 0 0; aspect-ratio: auto; }
-    .shot.fit img { height: auto; max-height: 56vh; margin: 0 auto; }
-    .badge { position: static; order: -1; justify-self: start; }
-    .badge img { height: 84px; }
-    .gate { position: static; order: 4; text-align: left; }
-    .row, .rows.tagged .row, .rows.compact .row { grid-template-columns: 54px minmax(0, 1fr); gap: 4px 14px; }
-    .row p { grid-column: 2; }
-    .row .tag { grid-column: 2; text-align: left; white-space: normal; margin-top: 4px; }
+    .scene { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: clamp(24px, 4vh, 36px); align-content: start; padding-top: calc(var(--bar) + 26px); padding-bottom: 48px; }
+    .main, .side { align-self: start; }
+    .word { font-size: clamp(26px, 8vw, 44px); }
+    h2 { font-size: clamp(34px, 9.6vw, 64px); }
+    .story, .story.big { font-size: 16px; max-width: none; }
+    .shot { height: auto; aspect-ratio: 16 / 10; }
+    .shot.fit { aspect-ratio: auto; }
+    .shot.fit img { height: auto; max-height: 44vh; width: auto; max-width: 100%; }
+    .fact { grid-template-columns: minmax(84px, 28%) 1fr; }
+    .rows.career .row { grid-template-columns: 54px minmax(0, 1fr); }
+    .rows.career .tag { grid-column: 2; text-align: left; white-space: normal; }
     .cols { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
 
     .hero { align-content: start; padding-top: var(--bar); }
     .hero .photo { position: relative; top: auto; right: auto; bottom: auto; width: auto; margin: 0 calc(var(--px) * -1); height: 52svh; min-height: 300px; }
     .hero .photo img { object-position: 50% 16%; }
     .hero .photo::after { background: linear-gradient(180deg, rgba(10, 13, 17, 0) 45%, var(--ink) 100%); }
-    .hero .text { max-width: none; margin-top: -64px; }
+    .hero .text { max-width: none; margin-top: -64px; align-self: start; }
     .hero h1 { font-size: clamp(44px, 12.6vw, 96px); }
     .stats li { padding-right: 10px; }
     .stats li + li { padding-left: 12px; }
     .stats span { font-size: 12px; }
 
-    .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); padding: var(--bar) 0 0; row-gap: 0; }
+    .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); padding: var(--bar) 0 0; row-gap: 0; }
     .strip figcaption { padding: 40px 14px 14px; }
     .strip figcaption b { font-size: 15px; }
-    .foot { position: static; margin-top: 12px; }
+    .foot { position: static; grid-column: 1 / -1; margin-top: 4px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
-    .js .scene .rail, .js .scene .content, .js .scene .shot, .js .scene .text, .js .scene .badge, .js .scene .gate, .js .strip figure { opacity: 1; transform: none; }
+    .js .scene .meta, .js .scene .main, .js .scene .side, .js .scene .text, .js .strip figure { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -285,7 +272,7 @@
 
 <main>
 
-<!-- 01 HERO -->
+<!-- HERO -->
 <section class="scene hero" id="top" data-nav="">
   <!-- 사진: assets/profile.jpg 를 바꿔 넣으면 됩니다. 파일이 없으면 이 칸은 사라집니다. -->
   <figure class="photo"><img src="assets/profile.jpg" alt="한아름" onerror="this.closest('.photo').remove()"></figure>
@@ -301,18 +288,18 @@
   </div>
 </section>
 
-<!-- 02 소개 -->
+<!-- 소개 -->
 <section class="scene light" id="about" data-nav="about">
-  <div class="rail">
-    <p class="cap">01 · 소개</p>
-    <p class="word">HELLO</p>
-    <p class="cap note">Seoul, Korea</p>
+  <div class="meta">
+    <div><p class="cap">01 · 소개</p><p class="word">HELLO</p></div>
+    <p class="cap right">Seoul, Korea</p>
   </div>
-  <div class="content">
-    <p class="cap kind">한아름 · Areum Han</p>
+  <div class="main">
     <h2>안녕하세요,<br>한아름입니다.</h2>
     <p class="story big">대학생 때 창업한 회사를 3년 반 키워 매각했고, 네이버에서는 월 3천만 명이 쓰는 카페를 기획했어요. 사용자가 궁금해서 인터뷰도, 데이터도, 시장 조사도 직접 챙깁니다. 요즘은 AI로 직접 만들어 보면서 더 빨리 확인하는 방법을 찾고 있어요.</p>
-    <div class="rows compact">
+  </div>
+  <div class="side">
+    <div class="rows career">
       <div class="row"><span class="cap n">2026</span><h3>네이버 New Product Lab TF</h3><span class="cap tag">TF Lead</span></div>
       <div class="row"><span class="cap n">2024</span><h3>네이버 카페 · 커뮤니티</h3><span class="cap tag">Product Manager</span></div>
       <div class="row"><span class="cap n">2023</span><h3>네이버 MY플레이스 · 지도</h3><span class="cap tag">Product Manager</span></div>
@@ -321,22 +308,22 @@
   </div>
 </section>
 
-<!-- 03 요즘 -->
+<!-- 요즘 -->
 <section class="scene blue" id="now" data-nav="now">
-  <div class="gate">
-    <button class="out" id="gateBtn" type="button">혹시 네이버 분인가요? 사내용 소개 보기</button>
-    <p id="gateMsg" hidden>사내용 페이지는 준비 중이에요. 곧 여기로 연결됩니다.</p>
+  <div class="meta">
+    <div><p class="cap">02 · 요즘</p><p class="word">NOW</p></div>
+    <div class="gate right">
+      <button class="out" id="gateBtn" type="button">혹시 네이버 분인가요? 사내용 소개 보기</button>
+      <p id="gateMsg" hidden>사내용 페이지는 준비 중이에요. 곧 여기로 연결됩니다.</p>
+    </div>
   </div>
-  <div class="rail">
-    <p class="cap">02 · 요즘</p>
-    <p class="word">NOW</p>
-    <p class="cap note">2026.12 —</p>
-  </div>
-  <div class="content">
-    <p class="cap kind">NAVER · New Product Lab</p>
+  <div class="main">
     <h2>새 서비스를 찾고,<br>만들고, 내놓는 팀.</h2>
     <p class="story">적은 인원으로 새 서비스를 빠르게 만들어 보는 팀을 맡고 있어요. 기획서보다 프로토타입을 먼저 만들고, 개발이 그걸 바로 앱으로 옮깁니다. 방향은 사용자 인터뷰와 관찰에서 잡고, 다음 단계는 써 본 사람들의 반응을 보고 정해요.</p>
+  </div>
+  <div class="side">
     <div class="facts">
+      <div class="fact"><span class="cap">Team</span><strong>NAVER New Product Lab</strong></div>
       <div class="fact"><span class="cap">How 01</span><strong>프로토타입 먼저</strong></div>
       <div class="fact"><span class="cap">How 02</span><strong>기획 문서와 코드를 한 저장소에</strong></div>
       <div class="fact"><span class="cap">How 03</span><strong>키울지, 합칠지, 멈출지는 사용자 반응으로</strong></div>
@@ -345,105 +332,84 @@
   </div>
 </section>
 
-<!-- 04 네이버 카페 -->
-<section class="scene black shot3" id="work" data-nav="work">
-  <div class="rail">
-    <p class="cap">03 · 네이버 카페</p>
-    <p class="word">CAFE</p>
-    <p class="cap note">2024.04 — 2026</p>
+<!-- 네이버 카페 -->
+<section class="scene black" id="work" data-nav="work">
+  <div class="meta">
+    <div><p class="cap">03 · 네이버 카페</p><p class="word">CAFE</p></div>
+    <p class="cap right">2024.04 — 2026</p>
   </div>
-  <div class="content">
-    <p class="cap kind">NAVER Cafe · Strategy &amp; Campaign</p>
+  <div class="main">
     <h2>네이버 카페.</h2>
     <p class="story">카페팀에 와서는 서비스를 아는 게 먼저라, 매니저 2,500명 설문과 인터뷰부터 했어요. 거기서 뽑은 과제가 피드 개편과 가입 개선으로 이어졌습니다. 월간 카페플레이리스트는 개발 인력 없이 2주 만에 열었고, 빠듯해도 방법은 있다는 걸 배웠어요.</p>
-    <div class="facts">
-      <div class="fact"><span class="cap">Strategy</span><strong>개선 후보 100여 개와 우선순위 정리</strong></div>
-      <div class="fact"><span class="cap">Shipped</span><strong>카페 전면 피드화 · 가입 유도 개선 · 카페 추천</strong></div>
-      <div class="fact"><span class="cap">Campaign</span><strong>월간 카페플레이리스트, 매월 100개 카페 지원</strong></div>
-      <div class="fact"><span class="cap">New</span><strong>N플리마켓 상품 등록 · 상세 기획</strong></div>
-    </div>
     <div class="more-links">
       <a class="out" href="https://campaign.nbilly.naver.com/cafe_playlist" target="_blank" rel="noopener">캠페인 페이지</a>
       <a class="out" href="https://n.news.naver.com/mnews/article/031/0000970379?sid=105" target="_blank" rel="noopener">관련 기사</a>
       <a class="out" href="https://fleamarket.naver.com/" target="_blank" rel="noopener">N플리마켓</a>
     </div>
   </div>
-  <figure class="shot fit"><img src="assets/kapli.jpg" alt="월간 카페플레이리스트 캠페인 포스터" loading="lazy"></figure>
+  <div class="side">
+    <figure class="shot fit"><img src="assets/kapli.jpg" alt="월간 카페플레이리스트 캠페인 포스터" loading="lazy"></figure>
+    <div class="facts">
+      <div class="fact"><span class="cap">Strategy</span><strong>개선 후보 100여 개와 우선순위 정리</strong></div>
+      <div class="fact"><span class="cap">Shipped</span><strong>카페 전면 피드화 · 가입 유도 개선 · 카페 추천</strong></div>
+      <div class="fact"><span class="cap">Campaign</span><strong>월간 카페플레이리스트, 매월 100개 카페 지원</strong></div>
+      <div class="fact"><span class="cap">New</span><strong>N플리마켓 상품 등록 · 상세 기획</strong></div>
+    </div>
+  </div>
 </section>
 
-<!-- 05 네이버 라운지 -->
-<section class="scene purple shot3" data-nav="work">
-  <div class="rail">
-    <p class="cap">04 · 네이버 라운지</p>
-    <p class="word">LOUNGE</p>
-    <p class="cap note">2025.02 — 2025.09</p>
+<!-- 네이버 라운지 -->
+<section class="scene purple" data-nav="work">
+  <div class="meta">
+    <div><p class="cap">04 · 네이버 라운지</p><p class="word">LOUNGE</p></div>
+    <p class="cap right">2025.02 — 2025.09</p>
   </div>
-  <div class="content">
-    <p class="cap kind">NAVER · New Community</p>
+  <div class="main">
     <h2>네이버 라운지.</h2>
     <p class="story">새 커뮤니티가 필요하다는 데는 다들 공감했지만, 몇 년째 시작하지 못하던 과제였어요. 그래서 검색 결과에서 바로 들어가는 게시판을 2개월 만에 작게 내놓고 반응부터 봤습니다. 해 보니 소속감을 빨리 느끼게 하는 장치가 가장 중요했어요.</p>
+    <div class="more-links">
+      <a class="out" href="https://lounge.naver.com/" target="_blank" rel="noopener">네이버 라운지</a>
+      <a class="out" href="https://n.news.naver.com/mnews/article/243/0000091413?sid=105" target="_blank" rel="noopener">관련 기사</a>
+    </div>
+  </div>
+  <div class="side">
+    <figure class="shot"><img src="assets/openboard.jpg" alt="오픈게시판 화면이 담긴 휴대폰 두 대" loading="lazy" style="object-position:left 8%"></figure>
     <div class="facts">
       <div class="fact"><span class="cap">My Part</span><strong>MVP '오픈게시판' PO · 기획 전체</strong></div>
       <div class="fact"><span class="cap">Speed</span><strong>2개월 만에 출시</strong></div>
       <div class="fact"><span class="cap">Test</span><strong>오징어 게임 시즌3 · 피파 클럽 월드컵</strong></div>
       <div class="fact"><span class="cap">Result</span><strong>정식 서비스 '네이버 라운지'로 출시</strong></div>
     </div>
-    <div class="more-links">
-      <a class="out" href="https://lounge.naver.com/" target="_blank" rel="noopener">네이버 라운지</a>
-      <a class="out" href="https://n.news.naver.com/mnews/article/243/0000091413?sid=105" target="_blank" rel="noopener">관련 기사</a>
-    </div>
-  </div>
-  <figure class="shot"><img src="assets/openboard.jpg" alt="오픈게시판 화면이 담긴 휴대폰 두 대" loading="lazy" style="object-position:left top"></figure>
-</section>
-
-<!-- 06 AI -->
-<section class="scene light" data-nav="work">
-  <div class="rail">
-    <p class="cap">05 · AI</p>
-    <p class="word">AI</p>
-    <p class="cap note">2026</p>
-  </div>
-  <div class="content">
-    <p class="cap kind">AI-native Way of Working</p>
-    <h2>AI로 일하는 방식을<br>바꾸고, 나눴습니다.</h2>
-    <p class="story">2026년에는 AI로 제 일하는 방식을 통째로 바꿔 봤어요. 매일 하던 리서치는 직접 만든 봇에 맡기고, 설문과 방송 분석도 AI로 직접 했습니다. 혼자 쓰기 아쉬워서 기획자 70여 명과 스터디를 열고, 사내 밋업에서 다섯 번 발표했어요.</p>
-    <div class="facts">
-      <div class="fact"><span class="cap">Bot</span><strong>직접 만든 리서치 봇, 8개월째 매일 발송</strong></div>
-      <div class="fact"><span class="cap">Analysis</span><strong>설문 1,600여 건 · 라이브 방송 150시간</strong></div>
-      <div class="fact"><span class="cap">Study</span><strong>기획자 대상 Claude Code 교육 4회</strong></div>
-      <div class="fact"><span class="cap">Talks</span><strong>사내 밋업 발표 5회</strong></div>
-    </div>
   </div>
 </section>
 
-<!-- 07 개로만족 -->
-<section class="scene maroon shot3" data-nav="work">
-  <figure class="badge"><img src="assets/gm-logo.png" alt="개로만족 로고" loading="lazy"></figure>
-  <div class="rail">
-    <p class="cap">06 · 개로만족</p>
-    <p class="word">A to Z</p>
-    <p class="cap note">2019.03 — 2022.09</p>
+<!-- 개로만족 -->
+<section class="scene maroon" data-nav="work">
+  <div class="meta">
+    <div><p class="cap">05 · 개로만족</p><p class="word">A to Z</p></div>
+    <div class="right"><img src="assets/gm-logo.png" alt="개로만족 로고" loading="lazy"><p class="cap">2019.03 — 2022.09</p></div>
   </div>
-  <div class="content">
-    <p class="cap kind">First Startup · Founder &amp; CEO</p>
+  <div class="main">
     <h2>개로만족,<br>창업과 매각.</h2>
     <p class="story">대학생 때 3명으로 시작해 13명 팀이 될 때까지 대표로 일했어요. 사방에서 터지는 문제를 어떻게든 풀어야 했고, 고객을 직접 만나며 팔리는 제품을 찾아갔습니다. 그때 생긴 '해내는' 습관과 고객부터 보는 버릇으로 지금도 일해요.</p>
-    <div class="facts">
-      <div class="fact"><span class="cap">What</span><strong>시니어 '펫푸드 셰프'가 만드는 강아지 수제간식</strong></div>
-      <div class="fact"><span class="cap">Impact</span><strong>여성 시니어 일자리 20명 이상</strong></div>
-      <div class="fact"><span class="cap">Record</span><strong>수상 13회 · 와디즈 부문 펀딩 신기록</strong></div>
-      <div class="fact"><span class="cap">Exit</span><strong>보건복지부 한국노인인력개발원에 매각</strong></div>
-    </div>
     <div class="more-links">
       <a class="out" href="https://www.youtube.com/watch?v=8yPUZSuxDJk" target="_blank" rel="noopener">스브스뉴스 방송</a>
       <a class="out" href="https://www.mk.co.kr/news/business/9826078" target="_blank" rel="noopener">매일경제 인터뷰</a>
       <a class="out" href="https://www.instagram.com/gaeromanjok/p/CfqIPQVLwmE/" target="_blank" rel="noopener">매각 인사글</a>
     </div>
   </div>
-  <figure class="shot"><img src="assets/gm-kitchen.jpg" alt="간식을 만드는 펫푸드 셰프 두 분" loading="lazy" style="object-position:35% center"><figcaption class="cap">Pet Food Chef · Seoul</figcaption></figure>
+  <div class="side">
+    <figure class="shot"><img src="assets/gm-kitchen.jpg" alt="간식을 만드는 펫푸드 셰프 두 분" loading="lazy" style="object-position:center 30%"><figcaption class="cap">Pet Food Chef · Seoul</figcaption></figure>
+    <div class="facts">
+      <div class="fact"><span class="cap">What</span><strong>시니어 '펫푸드 셰프'가 만드는 강아지 수제간식</strong></div>
+      <div class="fact"><span class="cap">Impact</span><strong>여성 시니어 일자리 20명 이상</strong></div>
+      <div class="fact"><span class="cap">Record</span><strong>수상 13회 · 와디즈 부문 펀딩 신기록</strong></div>
+      <div class="fact"><span class="cap">Exit</span><strong>보건복지부 한국노인인력개발원에 매각</strong></div>
+    </div>
+  </div>
 </section>
 
-<!-- 09 PHOTOS -->
+<!-- 개로만족 사진 -->
 <section class="scene strip" data-nav="work" aria-label="개로만족 사진">
   <figure><img src="assets/gm-family.jpg" alt="개로만족 팀 단체 사진" loading="lazy"><figcaption><span class="cap">Team</span><b>20대부터 70대까지 한 팀</b></figcaption></figure>
   <figure><img src="assets/gm-treats.jpg" alt="접시에 담긴 강아지 한과" loading="lazy"><figcaption><span class="cap">Product</span><b>시그니처 '강아지 한과'</b></figcaption></figure>
@@ -451,16 +417,15 @@
   <figure><img src="assets/gm-exit.jpg" alt="인수 계약 체결식" loading="lazy" style="object-position:center 35%"><figcaption><span class="cap">Exit · 2022</span><b>인수 계약 체결식</b></figcaption></figure>
 </section>
 
-<!-- 10 HOW -->
+<!-- 일하는 방식 -->
 <section class="scene light" id="how" data-nav="how">
-  <div class="rail">
-    <p class="cap">07 · 일하는 방식</p>
-    <p class="word">HOW</p>
-    <p class="cap note">I Work</p>
+  <div class="meta">
+    <div><p class="cap">06 · 일하는 방식</p><p class="word">HOW</p></div>
   </div>
-  <div class="content top">
-    <p class="cap kind">일하는 방식</p>
-    <h2>함께, 빠르게,<br>고객을 보며 일합니다.</h2>
+  <div class="main">
+    <h2>함께, 빠르게,<br>고객을 보며<br>일합니다.</h2>
+  </div>
+  <div class="side">
     <div class="rows">
       <div class="row"><span class="cap n">01</span><h3>긍정적이고 선명한 리더십</h3><p>결정은 이유와 함께 분명하게, 소통은 긍정적으로 합니다.</p></div>
       <div class="row"><span class="cap n">02</span><h3>빠른 적응과 추진력</h3><p>필요한 일이면 빠르게 익히고, 잘게 나눠 속도를 냅니다.</p></div>
@@ -470,16 +435,36 @@
   </div>
 </section>
 
-<!-- 11 WITH -->
+<!-- AI로 일하기 -->
 <section class="scene" data-nav="how">
-  <div class="rail">
-    <p class="cap">08 · 함께 일한 분들</p>
-    <p class="word">WITH</p>
-    <p class="cap note">Peer Reviews</p>
+  <div class="meta">
+    <div><p class="cap">07 · 일하는 방식 · AI</p><p class="word">AI</p></div>
+    <p class="cap right">2026</p>
   </div>
-  <div class="content top">
-    <p class="cap kind">사내 동료 평가 · 사이드 프로젝트 회고에서</p>
+  <div class="main">
+    <h2>AI로 일하는 방식을<br>바꾸고, 나눴습니다.</h2>
+    <p class="story">2026년에는 AI로 제 일하는 방식을 통째로 바꿔 봤어요. 매일 하던 리서치는 직접 만든 봇에 맡기고, 설문과 방송 분석도 AI로 직접 했습니다. 혼자 쓰기 아쉬워서 기획자 70여 명과 스터디를 열고, 사내 밋업에서 다섯 번 발표했어요.</p>
+  </div>
+  <div class="side">
+    <div class="facts">
+      <div class="fact"><span class="cap">Bot</span><strong>직접 만든 리서치 봇, 8개월째 매일 발송</strong></div>
+      <div class="fact"><span class="cap">Analysis</span><strong>설문 1,600여 건 · 라이브 방송 150시간</strong></div>
+      <div class="fact"><span class="cap">Study</span><strong>기획자 대상 Claude Code 교육 4회</strong></div>
+      <div class="fact"><span class="cap">Talks</span><strong>사내 밋업 발표 5회</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- 함께 일한 분들 -->
+<section class="scene light" data-nav="how">
+  <div class="meta">
+    <div><p class="cap">08 · 함께 일한 분들</p><p class="word">WITH</p></div>
+    <p class="cap right">사내 동료 평가 · 사이드 프로젝트 회고에서</p>
+  </div>
+  <div class="main">
     <h2>함께 일한 분들이<br>자주 해 주신 말.</h2>
+  </div>
+  <div class="side">
     <div class="rows">
       <div class="row"><span class="cap n">01</span><h3>방향을 잡아 줘요</h3><p>논의가 어디로 가야 하는지, 이 일을 왜 하는지를 정리해 준다는 말을 가장 많이 들었어요.</p></div>
       <div class="row"><span class="cap n">02</span><h3>빠듯해도 끝까지 가요</h3><p>시간과 인력이 모자란 상황에서도 결과를 만들어 낸다는 이야기가 많았습니다.</p></div>
@@ -490,15 +475,12 @@
   </div>
 </section>
 
-<!-- 12 RECORD -->
-<section class="scene light" data-nav="how">
-  <div class="rail">
-    <p class="cap">09 · 기록</p>
-    <p class="word">MORE</p>
-    <p class="cap note">Talks · Awards · Basics</p>
+<!-- 기록 -->
+<section class="scene wide" data-nav="how">
+  <div class="meta">
+    <div><p class="cap">09 · 기록</p><p class="word">MORE</p></div>
   </div>
-  <div class="content top">
-    <p class="cap kind">발표 · 수상 · 학력</p>
+  <div class="main">
     <h2>그 밖의 기록.</h2>
     <div class="cols">
       <div>
@@ -535,17 +517,17 @@
   </div>
 </section>
 
-<!-- 13 CONTACT -->
+<!-- 연락 -->
 <section class="scene end" id="contact" data-nav="contact">
-  <div class="rail">
-    <p class="cap">10 · 연락</p>
-    <p class="word">WAVE</p>
-    <p class="cap note">Seoul, Korea</p>
+  <div class="meta">
+    <div><p class="cap">10 · 연락</p><p class="word">WAVE</p></div>
+    <p class="cap right">@wave-liker</p>
   </div>
-  <div class="content">
-    <p class="cap kind">Areum Han · @wave-liker</p>
+  <div class="main">
     <h2>파도 같은,<br>파도를 좋아하는<br>사람입니다.</h2>
-    <p class="lead">이 세상에 새로운 물결을 만들어내고 싶고, 그 위에서 함께 수영하는 게 즐거워요.</p>
+    <p class="story">이 세상에 새로운 물결을 만들어내고 싶고, 그 위에서 함께 수영하는 게 즐거워요.</p>
+  </div>
+  <div class="side">
     <div class="facts">
       <a class="fact" href="https://www.linkedin.com/in/areumh/" target="_blank" rel="noopener"><span class="cap">LinkedIn</span><strong>in/areumh</strong></a>
       <a class="fact" href="mailto:jessyhan3295@naver.com"><span class="cap">Email</span><strong>jessyhan3295@naver.com</strong></a>
