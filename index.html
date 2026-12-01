@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>한아름 — New Product Lab TF Lead</title>
-<meta name="description" content="새 서비스를 처음부터 만들어 내놓습니다. 스타트업을 창업해 매각했고, 지금은 네이버 New Product Lab TF를 맡고 있어요.">
-<meta property="og:title" content="한아름 — New Product Lab TF Lead">
+<title>한아름 · Areum Han</title>
+<meta name="description" content="새 서비스를 처음부터 만들어 내놓습니다. 스타트업을 창업해 매각했고, 지금은 네이버에서 새 서비스를 만들고 있어요.">
+<meta property="og:title" content="한아름 · Areum Han">
 <meta property="og:description" content="새 서비스를 처음부터 만들어 내놓습니다.">
 <meta property="og:type" content="profile">
 <meta property="og:image" content="assets/wave.jpg">
@@ -97,7 +97,8 @@
   .scene.black  { --bg: #161616; --hl: #19e68c; }
   .scene.green  { --bg: #339a57; --line: rgba(255, 255, 255, .32); --dim: rgba(255, 255, 255, .8); --hl: #e9f7c4; }
   .scene.maroon { --bg: #6c252b; --line: rgba(255, 255, 255, .26); --dim: rgba(255, 255, 255, .72); --hl: #ffd2c2; }
-  .scene.shot3 { grid-template-columns: minmax(0, 25fr) minmax(0, 40fr) minmax(0, 35fr); }
+  .scene.shot3 { grid-template-columns: minmax(0, 23fr) minmax(0, 45fr) minmax(0, 32fr); }
+  .scene.shot3 .word { font-size: clamp(44px, 4.6vw, 104px); }
   .scene.shot3 .year { font-size: clamp(56px, 7vw, 150px); }
   .scene.shot3 h2 { font-size: clamp(34px, 3.9vw, 72px); }
 
@@ -118,7 +119,9 @@
     letter-spacing: -.06em;
   }
   .lead { margin-top: clamp(14px, 2.2vh, 22px); max-width: 33em; font-size: clamp(15.5px, 1.25vw, 21px); line-height: 1.55; letter-spacing: -.02em; color: var(--dim); }
-  .facts { margin-top: clamp(22px, 4.2vh, 46px); border-bottom: 1px solid var(--line); }
+  .story { margin-top: clamp(14px, 2.2vh, 22px); max-width: 34em; font-size: clamp(15.5px, 1.18vw, 20px); line-height: 1.62; letter-spacing: -.02em; opacity: .9; }
+  .story.big { max-width: 30em; font-size: clamp(17px, 1.55vw, 26px); line-height: 1.56; opacity: 1; }
+  .facts { margin-top: clamp(20px, 3.6vh, 40px); border-bottom: 1px solid var(--line); }
   .fact { display: grid; grid-template-columns: minmax(96px, 28%) 1fr; gap: 16px; align-items: baseline; padding: clamp(11px, 1.7vh, 17px) 0; border-top: 1px solid var(--line); }
   .fact span { color: var(--dim); font-size: clamp(10.5px, .72vw, 14px); }
   .fact strong { font-weight: 500; font-size: clamp(15.5px, 1.3vw, 21px); letter-spacing: -.025em; line-height: 1.4; }
@@ -145,6 +148,9 @@
   .row p { font-size: clamp(14px, 1.05vw, 17px); color: var(--dim); letter-spacing: -.015em; line-height: 1.5; }
   .rows.tagged .row { grid-template-columns: 72px minmax(0, 1.25fr) minmax(0, 1.35fr) 178px; }
   .row .tag { color: var(--dim); text-align: right; white-space: nowrap; }
+  .rows.compact { margin-top: clamp(20px, 3.4vh, 36px); }
+  .rows.compact .row { grid-template-columns: 72px minmax(0, 1fr) auto; padding: clamp(9px, 1.4vh, 13px) 0; }
+  .rows.compact h3 { font-size: clamp(16px, 1.2vw, 20px); }
   .row.now h3::after { content: "NOW"; font-family: var(--en); font-size: 10px; font-weight: 800; letter-spacing: .14em; margin-left: 10px; padding: 3px 7px; background: var(--hl); color: var(--bg); vertical-align: .35em; }
 
   /* ---------- hero ---------- */
@@ -225,7 +231,7 @@
     .rail { flex-direction: column; justify-content: flex-start; gap: 10px; }
     .rail .note { display: none; }
     .year, .scene.shot3 .year { font-size: clamp(60px, 19vw, 132px); }
-    .word { font-size: clamp(56px, 17vw, 120px); }
+    .word, .scene.shot3 .word { font-size: clamp(56px, 17vw, 120px); }
     .scene.shot3 h2 { font-size: clamp(34px, 9.4vw, 64px); }
     .content { justify-content: flex-start; }
     h2 { font-size: clamp(34px, 9.4vw, 64px); }
@@ -236,7 +242,7 @@
     .badge { position: static; order: -1; justify-self: start; }
     .badge img { height: 84px; }
     .gate { position: static; order: 4; text-align: left; }
-    .row, .rows.tagged .row { grid-template-columns: 54px minmax(0, 1fr); gap: 4px 14px; }
+    .row, .rows.tagged .row, .rows.compact .row { grid-template-columns: 54px minmax(0, 1fr); gap: 4px 14px; }
     .row p { grid-column: 2; }
     .row .tag { grid-column: 2; text-align: left; white-space: normal; margin-top: 4px; }
     .cols { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
@@ -267,13 +273,13 @@
 <header class="bar">
   <a class="me cap" href="#top">Areum Han</a>
   <nav aria-label="바로가기">
-    <a href="#now">지금</a>
-    <a href="#career">커리어</a>
+    <a href="#about">소개</a>
+    <a href="#now">요즘</a>
     <a href="#work">프로젝트</a>
     <a href="#how">일하는 방식</a>
     <a href="#contact">연락</a>
   </nav>
-  <span class="count cap"><b id="now-n">01</b> / <span id="all-n">13</span></span>
+  <span class="count cap"><b id="now-n">01</b> / <span id="all-n">12</span></span>
   <span class="track"><i id="fill"></i></span>
 </header>
 
@@ -284,9 +290,9 @@
   <!-- 사진: assets/profile.jpg 를 바꿔 넣으면 됩니다. 파일이 없으면 이 칸은 사라집니다. -->
   <figure class="photo"><img src="assets/profile.jpg" alt="한아름" onerror="this.closest('.photo').remove()"></figure>
   <div class="text">
-    <p class="cap kind">Founder · Product Manager · TF Lead</p>
+    <p class="cap kind">Founder · Product Manager</p>
     <h1><span>새 서비스를</span><span>처음부터 만들어</span><span>내놓습니다.</span></h1>
-    <p class="who"><b>한아름</b><span>네이버</span><span class="cap">New Product Lab TF Lead</span></p>
+    <p class="who"><b>한아름</b><span class="cap">Areum Han · NAVER</span></p>
     <ul class="stats">
       <li><b>13<small>명</small></b><span>3명에서 시작한 창업 팀</span></li>
       <li><b>2<small>개월</small></b><span>새 커뮤니티 MVP 출시까지</span></li>
@@ -295,67 +301,92 @@
   </div>
 </section>
 
-<!-- 02 NOW -->
+<!-- 02 소개 -->
+<section class="scene light" id="about" data-nav="about">
+  <div class="rail">
+    <p class="cap">01 · 소개</p>
+    <p class="word">HELLO</p>
+    <p class="cap note">Seoul, Korea</p>
+  </div>
+  <div class="content">
+    <p class="cap kind">한아름 · Areum Han</p>
+    <h2>안녕하세요,<br>한아름입니다.</h2>
+    <p class="story big">대학생 때 창업한 회사를 3년 반 키워 매각했고, 네이버에서는 월 3천만 명이 쓰는 카페를 기획했어요. 사용자가 궁금해서 인터뷰도, 데이터도, 시장 조사도 직접 챙깁니다. 요즘은 AI로 직접 만들어 보면서 더 빨리 확인하는 방법을 찾고 있어요.</p>
+    <div class="rows compact">
+      <div class="row"><span class="cap n">2026</span><h3>네이버 New Product Lab TF</h3><span class="cap tag">TF Lead</span></div>
+      <div class="row"><span class="cap n">2024</span><h3>네이버 카페 · 커뮤니티</h3><span class="cap tag">Product Manager</span></div>
+      <div class="row"><span class="cap n">2023</span><h3>네이버 MY플레이스 · 지도</h3><span class="cap tag">Product Manager</span></div>
+      <div class="row"><span class="cap n">2019</span><h3>개로만족</h3><span class="cap tag">Founder, CEO</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 요즘 -->
 <section class="scene blue" id="now" data-nav="now">
   <div class="gate">
     <button class="out" id="gateBtn" type="button">혹시 네이버 분인가요? 사내용 소개 보기</button>
     <p id="gateMsg" hidden>사내용 페이지는 준비 중이에요. 곧 여기로 연결됩니다.</p>
   </div>
   <div class="rail">
-    <p class="cap">01 · Now</p>
-    <p class="year">2026</p>
-    <p class="cap note">Since Dec. 2026</p>
+    <p class="cap">02 · 요즘</p>
+    <p class="word">NOW</p>
+    <p class="cap note">2026.12 —</p>
   </div>
   <div class="content">
-    <p class="cap kind">NAVER · New Product Lab TF</p>
+    <p class="cap kind">NAVER · New Product Lab</p>
     <h2>새 서비스를 찾고,<br>만들고, 내놓는 팀.</h2>
-    <p class="lead">적은 인원이 AI와 함께 새 서비스를 빠르게 만들고, 실제로 써 본 사람들의 반응을 보고 다음을 정합니다.</p>
+    <p class="story">적은 인원으로 새 서비스를 빠르게 만들어 보는 팀을 맡고 있어요. 기획서보다 프로토타입을 먼저 만들고, 개발이 그걸 바로 앱으로 옮깁니다. 방향은 사용자 인터뷰와 관찰에서 잡고, 다음 단계는 써 본 사람들의 반응을 보고 정해요.</p>
     <div class="facts">
-      <div class="fact"><span class="cap">Role</span><strong>TF Lead</strong></div>
-      <div class="fact"><span class="cap">How 01</span><strong>프로토타입을 먼저 만들고, 그 위에서 화면과 정책을 정해요</strong></div>
-      <div class="fact"><span class="cap">How 02</span><strong>기획 문서와 코드를 같은 저장소에 둬요</strong></div>
-      <div class="fact"><span class="cap">How 03</span><strong>키울지, 합칠지, 멈출지를 사용자 반응으로 정해요</strong></div>
+      <div class="fact"><span class="cap">How 01</span><strong>프로토타입 먼저</strong></div>
+      <div class="fact"><span class="cap">How 02</span><strong>기획 문서와 코드를 한 저장소에</strong></div>
+      <div class="fact"><span class="cap">How 03</span><strong>키울지, 합칠지, 멈출지는 사용자 반응으로</strong></div>
       <div class="fact"><span class="cap">First</span><strong>가까운 친구들끼리 일상을 나누는 서비스</strong></div>
     </div>
   </div>
 </section>
 
-<!-- 03 CAREER -->
-<section class="scene light" id="career" data-nav="career">
+<!-- 04 네이버 카페 -->
+<section class="scene black shot3" id="work" data-nav="work">
   <div class="rail">
-    <p class="cap">02 · Career</p>
-    <p class="word">PATH</p>
-    <p class="cap note">2019 — Now</p>
-  </div>
-  <div class="content top">
-    <p class="cap kind">지나온 길</p>
-    <h2>창업으로 시작해,<br>새 서비스 TF까지.</h2>
-    <div class="rows tagged">
-      <div class="row now"><span class="cap n">2026</span><h3>New Product Lab TF</h3><p>새 서비스를 찾고, 만들고, 내놓는 TF</p><span class="cap tag">TF Lead</span></div>
-      <div class="row"><span class="cap n">2024</span><h3>네이버 카페 · 커뮤니티</h3><p>카페 전략, 오픈게시판 MVP, 월간 카플리</p><span class="cap tag">Product Manager</span></div>
-      <div class="row"><span class="cap n">2023</span><h3>네이버 MY플레이스 · 지도</h3><p>추천 공간 모음집 출시, 테마리스트 개편</p><span class="cap tag">Product Manager</span></div>
-      <div class="row"><span class="cap n">2019</span><h3>개로만족</h3><p>시니어 일자리를 만드는 소셜벤처, 창업부터 매각까지</p><span class="cap tag">Founder, CEO</span></div>
-      <div class="row"><span class="cap n">2018</span><h3>한국외국어대학교</h3><p>스칸디나비아어과 · 경영학과</p><span class="cap tag">2018 — 2023</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 OPEN BOARD -->
-<section class="scene purple shot3" id="work" data-nav="work">
-  <div class="rail">
-    <p class="cap">03 · Product</p>
-    <p class="year">2025</p>
-    <p class="cap note">2 Months to Launch</p>
+    <p class="cap">03 · 네이버 카페</p>
+    <p class="word">CAFE</p>
+    <p class="cap note">2024.04 — 2026</p>
   </div>
   <div class="content">
-    <p class="cap kind">NAVER · New Community MVP</p>
-    <h2>오픈게시판,<br>그리고 라운지.</h2>
-    <p class="lead">몇 년째 미뤄 온 새 커뮤니티를 작게 먼저 내놓고 시장 반응을 확인했어요.</p>
+    <p class="cap kind">NAVER Cafe · Strategy &amp; Campaign</p>
+    <h2>네이버 카페.</h2>
+    <p class="story">카페팀에 와서는 서비스를 아는 게 먼저라, 매니저 2,500명 설문과 인터뷰부터 했어요. 거기서 뽑은 과제가 피드 개편과 가입 개선으로 이어졌습니다. 월간 카페플레이리스트는 개발 인력 없이 2주 만에 열었고, 빠듯해도 방법은 있다는 걸 배웠어요.</p>
     <div class="facts">
-      <div class="fact"><span class="cap">Role</span><strong>PO · 기획 전체</strong></div>
+      <div class="fact"><span class="cap">Strategy</span><strong>개선 후보 100여 개와 우선순위 정리</strong></div>
+      <div class="fact"><span class="cap">Shipped</span><strong>카페 전면 피드화 · 가입 유도 개선 · 카페 추천</strong></div>
+      <div class="fact"><span class="cap">Campaign</span><strong>월간 카페플레이리스트, 매월 100개 카페 지원</strong></div>
+      <div class="fact"><span class="cap">New</span><strong>N플리마켓 상품 등록 · 상세 기획</strong></div>
+    </div>
+    <div class="more-links">
+      <a class="out" href="https://campaign.nbilly.naver.com/cafe_playlist" target="_blank" rel="noopener">캠페인 페이지</a>
+      <a class="out" href="https://n.news.naver.com/mnews/article/031/0000970379?sid=105" target="_blank" rel="noopener">관련 기사</a>
+      <a class="out" href="https://fleamarket.naver.com/" target="_blank" rel="noopener">N플리마켓</a>
+    </div>
+  </div>
+  <figure class="shot fit"><img src="assets/kapli.jpg" alt="월간 카페플레이리스트 캠페인 포스터" loading="lazy"></figure>
+</section>
+
+<!-- 05 네이버 라운지 -->
+<section class="scene purple shot3" data-nav="work">
+  <div class="rail">
+    <p class="cap">04 · 네이버 라운지</p>
+    <p class="word">LOUNGE</p>
+    <p class="cap note">2025.02 — 2025.09</p>
+  </div>
+  <div class="content">
+    <p class="cap kind">NAVER · New Community</p>
+    <h2>네이버 라운지.</h2>
+    <p class="story">새 커뮤니티가 필요하다는 데는 다들 공감했지만, 몇 년째 시작하지 못하던 과제였어요. 그래서 검색 결과에서 바로 들어가는 게시판을 2개월 만에 작게 내놓고 반응부터 봤습니다. 해 보니 소속감을 빨리 느끼게 하는 장치가 가장 중요했어요.</p>
+    <div class="facts">
+      <div class="fact"><span class="cap">My Part</span><strong>MVP '오픈게시판' PO · 기획 전체</strong></div>
       <div class="fact"><span class="cap">Speed</span><strong>2개월 만에 출시</strong></div>
       <div class="fact"><span class="cap">Test</span><strong>오징어 게임 시즌3 · 피파 클럽 월드컵</strong></div>
-      <div class="fact"><span class="cap">Result</span><strong>'네이버 라운지'로 정식 출시</strong></div>
+      <div class="fact"><span class="cap">Result</span><strong>정식 서비스 '네이버 라운지'로 출시</strong></div>
     </div>
     <div class="more-links">
       <a class="out" href="https://lounge.naver.com/" target="_blank" rel="noopener">네이버 라운지</a>
@@ -365,90 +396,40 @@
   <figure class="shot"><img src="assets/openboard.jpg" alt="오픈게시판 화면이 담긴 휴대폰 두 대" loading="lazy" style="object-position:left top"></figure>
 </section>
 
-<!-- 05 KAPLI -->
-<section class="scene black shot3" data-nav="work">
-  <div class="rail">
-    <p class="cap">04 · Campaign</p>
-    <p class="year">2025</p>
-    <p class="cap note">100 Cafes a Month</p>
-  </div>
-  <div class="content">
-    <p class="cap kind">NAVER Cafe · Monthly Campaign</p>
-    <h2>월간 카페<br>플레이리스트.</h2>
-    <p class="lead">네이버 카페 20년 만의 첫 정기 캠페인을 처음부터 끝까지 맡았어요.</p>
-    <div class="facts">
-      <div class="fact"><span class="cap">Role</span><strong>PO · 기획과 운영</strong></div>
-      <div class="fact"><span class="cap">Speed</span><strong>개발 인력 없이 2주 만에 오픈</strong></div>
-      <div class="fact"><span class="cap">Scale</span><strong>매월 100개 카페 선정 · 지원</strong></div>
-      <div class="fact"><span class="cap">Period</span><strong>4개월 시범 운영</strong></div>
-    </div>
-    <div class="more-links">
-      <a class="out" href="https://campaign.nbilly.naver.com/cafe_playlist" target="_blank" rel="noopener">캠페인 페이지</a>
-      <a class="out" href="https://n.news.naver.com/mnews/article/031/0000970379?sid=105" target="_blank" rel="noopener">관련 기사</a>
-    </div>
-  </div>
-  <figure class="shot fit"><img src="assets/kapli.jpg" alt="월간 카페플레이리스트 캠페인 포스터" loading="lazy"></figure>
-</section>
-
-<!-- 06 NEXT -->
-<section class="scene green shot3" data-nav="work">
-  <div class="rail">
-    <p class="cap">05 · Strategy</p>
-    <p class="year">2024</p>
-    <p class="cap note">2,500 Survey Answers</p>
-  </div>
-  <div class="content">
-    <p class="cap kind">NAVER Cafe · Next Strategy</p>
-    <h2>카페의<br>다음 전략.</h2>
-    <p class="lead">카페팀에 합류해 사용자 조사와 데이터 분석으로 다음에 할 일을 정리했어요.</p>
-    <div class="facts">
-      <div class="fact"><span class="cap">Research</span><strong>매니저 2,500명 설문 · 8명 심층 인터뷰</strong></div>
-      <div class="fact"><span class="cap">Output</span><strong>개선 후보 100여 개와 우선순위</strong></div>
-      <div class="fact"><span class="cap">Shipped</span><strong>카페 전면 피드화 · 가입 유도 개선</strong></div>
-      <div class="fact"><span class="cap">New</span><strong>N플리마켓 상품 등록 · 상세 기획</strong></div>
-    </div>
-    <div class="more-links">
-      <a class="out" href="https://fleamarket.naver.com/" target="_blank" rel="noopener">N플리마켓</a>
-      <a class="out" href="https://zdnet.co.kr/view/?no=20250826111202" target="_blank" rel="noopener">관련 기사</a>
-    </div>
-  </div>
-  <figure class="shot fit"><img src="assets/cafe-tiles.jpg" alt="네이버 카페 그래픽" loading="lazy"></figure>
-</section>
-
-<!-- 07 AI -->
+<!-- 06 AI -->
 <section class="scene light" data-nav="work">
   <div class="rail">
-    <p class="cap">06 · AI</p>
-    <p class="year">2026</p>
-    <p class="cap note">Build &amp; Share</p>
+    <p class="cap">05 · AI</p>
+    <p class="word">AI</p>
+    <p class="cap note">2026</p>
   </div>
   <div class="content">
     <p class="cap kind">AI-native Way of Working</p>
     <h2>AI로 일하는 방식을<br>바꾸고, 나눴습니다.</h2>
-    <p class="lead">매일 하던 리서치를 봇에 맡기고, 설문과 방송 분석도 AI로 직접 했어요. 그렇게 익힌 방법은 동료들과 나눴습니다.</p>
+    <p class="story">2026년에는 AI로 제 일하는 방식을 통째로 바꿔 봤어요. 매일 하던 리서치는 직접 만든 봇에 맡기고, 설문과 방송 분석도 AI로 직접 했습니다. 혼자 쓰기 아쉬워서 기획자 70여 명과 스터디를 열고, 사내 밋업에서 다섯 번 발표했어요.</p>
     <div class="facts">
-      <div class="fact"><span class="cap">Bot</span><strong>직접 만든 리서치 봇, 8개월째 운영</strong></div>
-      <div class="fact"><span class="cap">Study</span><strong>기획자 약 70명 대상 Claude Code 교육 4회</strong></div>
+      <div class="fact"><span class="cap">Bot</span><strong>직접 만든 리서치 봇, 8개월째 매일 발송</strong></div>
       <div class="fact"><span class="cap">Analysis</span><strong>설문 1,600여 건 · 라이브 방송 150시간</strong></div>
+      <div class="fact"><span class="cap">Study</span><strong>기획자 대상 Claude Code 교육 4회</strong></div>
       <div class="fact"><span class="cap">Talks</span><strong>사내 밋업 발표 5회</strong></div>
     </div>
   </div>
 </section>
 
-<!-- 08 GAEROMANJOK -->
+<!-- 07 개로만족 -->
 <section class="scene maroon shot3" data-nav="work">
   <figure class="badge"><img src="assets/gm-logo.png" alt="개로만족 로고" loading="lazy"></figure>
   <div class="rail">
-    <p class="cap">07 · Founder</p>
-    <p class="year">2019</p>
+    <p class="cap">06 · 개로만족</p>
+    <p class="word">A to Z</p>
     <p class="cap note">2019.03 — 2022.09</p>
   </div>
   <div class="content">
     <p class="cap kind">First Startup · Founder &amp; CEO</p>
-    <h2>개로만족,<br>창업부터<br>매각까지.</h2>
-    <p class="lead">노년 여성에게 '펫푸드 셰프' 일자리를 만들고, 강아지 수제간식을 만들어 판 소셜벤처예요.</p>
+    <h2>개로만족,<br>창업과 매각.</h2>
+    <p class="story">대학생 때 3명으로 시작해 13명 팀이 될 때까지 대표로 일했어요. 사방에서 터지는 문제를 어떻게든 풀어야 했고, 고객을 직접 만나며 팔리는 제품을 찾아갔습니다. 그때 생긴 '해내는' 습관과 고객부터 보는 버릇으로 지금도 일해요.</p>
     <div class="facts">
-      <div class="fact"><span class="cap">Team</span><strong>3명에서 13명으로</strong></div>
+      <div class="fact"><span class="cap">What</span><strong>시니어 '펫푸드 셰프'가 만드는 강아지 수제간식</strong></div>
       <div class="fact"><span class="cap">Impact</span><strong>여성 시니어 일자리 20명 이상</strong></div>
       <div class="fact"><span class="cap">Record</span><strong>수상 13회 · 와디즈 부문 펀딩 신기록</strong></div>
       <div class="fact"><span class="cap">Exit</span><strong>보건복지부 한국노인인력개발원에 매각</strong></div>
@@ -473,7 +454,7 @@
 <!-- 10 HOW -->
 <section class="scene light" id="how" data-nav="how">
   <div class="rail">
-    <p class="cap">08 · How</p>
+    <p class="cap">07 · 일하는 방식</p>
     <p class="word">HOW</p>
     <p class="cap note">I Work</p>
   </div>
@@ -492,7 +473,7 @@
 <!-- 11 WITH -->
 <section class="scene" data-nav="how">
   <div class="rail">
-    <p class="cap">09 · With Others</p>
+    <p class="cap">08 · 함께 일한 분들</p>
     <p class="word">WITH</p>
     <p class="cap note">Peer Reviews</p>
   </div>
@@ -512,7 +493,7 @@
 <!-- 12 RECORD -->
 <section class="scene light" data-nav="how">
   <div class="rail">
-    <p class="cap">10 · Record</p>
+    <p class="cap">09 · 기록</p>
     <p class="word">MORE</p>
     <p class="cap note">Talks · Awards · Basics</p>
   </div>
@@ -557,7 +538,7 @@
 <!-- 13 CONTACT -->
 <section class="scene end" id="contact" data-nav="contact">
   <div class="rail">
-    <p class="cap">11 · Contact</p>
+    <p class="cap">10 · 연락</p>
     <p class="word">WAVE</p>
     <p class="cap note">Seoul, Korea</p>
   </div>
