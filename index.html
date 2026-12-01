@@ -128,7 +128,7 @@
   .out::after { content: "↗"; font-family: var(--en); }
   .out:hover, .out:focus-visible { background: var(--fg); color: var(--bg); }
 
-  .shot { position: relative; height: clamp(170px, 35vh, 430px); margin-bottom: clamp(18px, 3vh, 30px); overflow: hidden; }
+  .shot { position: relative; height: clamp(150px, 31vh, 430px); margin-bottom: clamp(18px, 3vh, 30px); overflow: hidden; }
   .shot img { width: 100%; height: 100%; object-fit: cover; }
   .shot.fit img { object-fit: contain; object-position: left center; }
   .shot figcaption { position: absolute; left: 16px; bottom: 14px; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
@@ -146,6 +146,33 @@
   .rows.career .row { grid-template-columns: 112px minmax(0, 1fr) auto; padding: clamp(11px, 1.7vh, 16px) 0; }
   .rows.career .n { grid-row: auto; }
   .rows.career .tag { color: var(--dim); text-align: right; white-space: nowrap; }
+
+  /* 목록 장면: 위에 제목 + 줄글, 아래에 여러 칸 목록 */
+  .scene.list .main { grid-column: 1 / -1; align-self: end; }
+  .list-head { display: grid; grid-template-columns: minmax(0, 47fr) minmax(0, 53fr); column-gap: clamp(32px, 6.5vw, 130px); align-items: end; }
+  .list-head h2 { font-size: clamp(32px, 3.7vw, 70px); }
+  .list-head .story { margin-top: 0; }
+  .items { margin-top: clamp(16px, 3vh, 36px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3.4vw, 64px); }
+  .items.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .items.one { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .items .kind { display: block; padding-bottom: 12px; color: var(--hl); }
+  .items li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: clamp(5px, .95vh, 11px) 0; border-top: 1px solid var(--line); font-size: clamp(13.5px, 1vw, 16.5px); font-weight: 500; letter-spacing: -.025em; line-height: 1.42; }
+  .items li:last-child { border-bottom: 1px solid var(--line); }
+  .items li .cap { color: var(--dim); font-size: clamp(10px, .68vw, 12.5px); font-variant-numeric: tabular-nums; }
+  .items li b { font-weight: 700; margin-right: 6px; }
+  .items li em { font-style: normal; font-weight: 400; color: var(--dim); }
+  .items.plain li { grid-template-columns: minmax(0, 1fr); }
+  .items.press li { grid-template-columns: 44px minmax(0, 1fr); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: clamp(16px, 2.6vh, 26px); }
+  .pair img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+  /* 영상 */
+  .video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; margin-bottom: clamp(16px, 2.6vh, 26px); background: #000; overflow: hidden; }
+  .video img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), opacity .3s; }
+  .video:hover img, .video:focus-visible img { transform: scale(1.03); opacity: .86; }
+  .video .play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #fff; }
+  .video .play::after { content: ""; position: absolute; left: 31px; top: 24px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent #161616; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
   /* 기록: 한 칸으로 넓게 */
   .scene.wide .main { grid-column: 1 / -1; align-self: end; }
@@ -240,6 +267,12 @@
     .rows.career .row { grid-template-columns: 96px minmax(0, 1fr); }
     .rows.career .tag { grid-column: 2; text-align: left; white-space: normal; }
     .cols { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
+    .list-head { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+    .list-head h2 { font-size: clamp(32px, 9vw, 60px); }
+    .items, .items.three { grid-template-columns: minmax(0, 1fr); margin-top: 26px; }
+    .items > div + div { margin-top: 26px; }
+    .items li { font-size: 14.5px; padding: 9px 0; grid-template-columns: 78px minmax(0, 1fr); }
+    .items > ul + ul li:first-child { border-top: 0; }
 
     .hero { align-content: start; padding-top: var(--bar); background: #cbd0db; }
     .hero .photo { position: relative; top: auto; right: auto; bottom: auto; width: auto; margin: 0 calc(var(--px) * -1); height: 46svh; min-height: 280px; }
@@ -273,7 +306,7 @@
     <a href="#how">일하는 방식</a>
     <a href="#contact">연락</a>
   </nav>
-  <span class="count cap"><b id="now-n">01</b> / <span id="all-n">12</span></span>
+  <span class="count cap"><b id="now-n">01</b> / <span id="all-n">17</span></span>
   <span class="track"><i id="fill"></i></span>
 </header>
 
@@ -420,8 +453,9 @@
     <figure class="shot"><img src="assets/gm-kitchen.jpg" alt="간식을 만드는 펫푸드 셰프 두 분" loading="lazy" style="object-position:center 30%"><figcaption class="cap">Pet Food Chef · Seoul</figcaption></figure>
     <div class="facts">
       <div class="fact"><span class="cap">What</span><strong>시니어 '펫푸드 셰프'가 만드는 강아지 수제간식</strong></div>
-      <div class="fact"><span class="cap">Impact</span><strong>여성 시니어 일자리 20명 이상</strong></div>
-      <div class="fact"><span class="cap">Record</span><strong>수상 13회 · 와디즈 부문 펀딩 신기록</strong></div>
+      <div class="fact"><span class="cap">Team</span><strong>3명에서 13명으로, 20대부터 70대까지</strong></div>
+      <div class="fact"><span class="cap">Impact</span><strong>여성 시니어 고용 20명 · 퇴사율 0%</strong></div>
+      <div class="fact"><span class="cap">Customer</span><strong>고객 만족도 4.8 / 5점 · 와디즈 부문 펀딩 신기록</strong></div>
       <div class="fact"><span class="cap">Exit</span><strong>보건복지부 한국노인인력개발원에 매각</strong></div>
     </div>
   </div>
@@ -433,6 +467,172 @@
   <figure><img src="assets/gm-treats.jpg" alt="접시에 담긴 강아지 한과" loading="lazy"><figcaption><span class="cap">Product</span><b>시그니처 '강아지 한과'</b></figcaption></figure>
   <figure><img src="assets/gm-corgi.jpg" alt="강아지 한과 옆에 앉은 웰시코기" loading="lazy" style="object-position:42% center"><figcaption><span class="cap">Customer</span><b>강아지도 만족</b></figcaption></figure>
   <figure><img src="assets/gm-exit.jpg" alt="인수 계약 체결식" loading="lazy" style="object-position:center 35%"><figcaption><span class="cap">Exit · 2022</span><b>인수 계약 체결식</b></figcaption></figure>
+</section>
+
+<!-- 개로만족 · 수상 -->
+<section class="scene light list" data-nav="work">
+  <div class="meta">
+    <div><p class="cap">05 · 개로만족 · 수상</p><p class="word">AWARDS</p></div>
+    <p class="cap right">2019 — 2021</p>
+  </div>
+  <div class="main">
+    <div class="list-head">
+      <h2>수상과<br>지원사업 선정.</h2>
+      <p class="story">창업 첫해부터 경진대회와 지원사업에 계속 도전했어요. 모든 발표에서 팀 리더로 자료를 만들고, 발표하고, 질문에 답했습니다. 투자를 받으려고 사업 모델을 고치고 또 고친 시간이기도 했어요.</p>
+    </div>
+    <div class="items">
+      <ul>
+        <li><span class="cap">2019-2021</span><p>보건복지부 노인일자리 지원사업 3년 연속 선정</p></li>
+        <li><span class="cap">2021.04</span><p>현대차정몽구재단 H-온드림 A, 펠로 기업 선정</p></li>
+        <li><span class="cap">2021.03</span><p>한국사회적기업진흥원 사회적기업가 육성사업 창업팀 선정</p></li>
+        <li><span class="cap">2020.12</span><p>소셜벤처 대학동아리 성과공유회 <em>최우수상 (1위)</em></p></li>
+        <li><span class="cap">2020.11</span><p>제1회 스타트업스테이션 데모데이 <em>금상 (2위)</em></p></li>
+        <li><span class="cap">2020.07</span><p>인액터스코리아 National Competition <em>우승 (1위)</em></p></li>
+        <li><span class="cap">2020.05</span><p>한국사회적기업진흥원 소셜벤처 대학동아리 지원사업 선정</p></li>
+      </ul>
+      <ul>
+        <li><span class="cap">2020.04</span><p>한국외대 창업교육센터 20-1 창업동아리 선정</p></li>
+        <li><span class="cap">2019.12</span><p>한국외대 창업경진대회 <em>최우수상 (2위)</em></p></li>
+        <li><span class="cap">2019.10</span><p>현대해상 제8회 씨앗프로그램 <em>우승 (1위)</em></p></li>
+        <li><span class="cap">2019.09</span><p>한국외대 창업교육센터 19-2 창업동아리 선정</p></li>
+        <li><span class="cap">2019.09</span><p>한국외대 경영대학 학회 공모전 <em>장려상 (3위)</em></p></li>
+        <li><span class="cap">2019.08</span><p>한국외대 Start-Up Camp <em>최우수상 (1위)</em></p></li>
+        <li><span class="cap">2019.04</span><p>인액터스 Project Idea Competition <em>우승 (1위)</em></p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 개로만족 · 언론 보도 -->
+<section class="scene maroon list" data-nav="work">
+  <div class="meta">
+    <div><p class="cap">05 · 개로만족 · 언론 보도</p><p class="word">PRESS</p></div>
+    <p class="cap right">2020 — 2022</p>
+  </div>
+  <div class="main">
+    <div class="list-head">
+      <h2>언론이 먼저<br>찾아왔어요.</h2>
+      <p class="story">홍보비를 쓴 적은 없어요. 할머니 셰프가 만드는 강아지 간식이라는 이야기를 보고, 언론사에서 먼저 기획 기사와 방송을 제안해 주셨습니다. 그때마다 우리 제품과 브랜드를 설명하면서 이야기하는 법을 배웠어요.</p>
+    </div>
+    <div class="items press">
+      <ul>
+        <li><span class="cap">2022</span><p><b>영종뉴스</b>'개로만족'의 새로운 도약, 노인인력개발센터와 인수계약 체결</p></li>
+        <li><span class="cap">2022</span><p><b>중기이코노미</b>'펫푸드 셰프'라는 여성 시니어 직업을 만들다</p></li>
+        <li><span class="cap">2022</span><p><b>스타트업투데이</b>"할머니 셰프가 만든 강아지 간식으로 행복한 사회 만들게요"</p></li>
+        <li><span class="cap">2022</span><p><b>덕성여대신문</b>개에게는 건강한 간식을, 노인에게는 행복한 일자리를</p></li>
+        <li><span class="cap">2022</span><p><b>힐링앤라이프</b>여성 시니어 기획 인터뷰, 개로만족 기획취재 1-5편</p></li>
+        <li><span class="cap">2021</span><p><b>SBS 스브스뉴스</b>"손주 간식 만들던 할머니들이 갖게 된 새 직업의 정체"</p></li>
+        <li><span class="cap">2021</span><p><b>매일경제</b>"70대 어르신 직원분들과 '케미' 덕에 회사 20배로 키웠죠"</p></li>
+        <li><span class="cap">2021</span><p><b>중앙일보 소년중앙</b>우리는 모두 예비 노인, 노인 문제가 '노인만의' 문제일까요?</p></li>
+      </ul>
+      <ul>
+        <li><span class="cap">2021</span><p><b>조선일보 더나은미래</b>잘나가는 소셜벤처 대표들의 공통점은 '인액터스'</p></li>
+        <li><span class="cap">2021</span><p><b>오마이뉴스</b>사장은 스물넷, 직원은 70대... 이런 기업이 있습니다</p></li>
+        <li><span class="cap">2021</span><p><b>단대신문</b>소자본으로 일궈낸 소셜벤처의 비결</p></li>
+        <li><span class="cap">2021</span><p><b>YTN 사이언스</b>황금나침반 '황금빛 청춘들' 방송</p></li>
+        <li><span class="cap">2021</span><p><b>소셜벤처허브</b>소셜벤처 story: 한아름 대표 인터뷰</p></li>
+        <li><span class="cap">2021</span><p><b>조선일보</b>현대차정몽구재단, H-온드림 인큐베이팅 지원팀 21곳 공개</p></li>
+        <li><span class="cap">2020</span><p><b>머니투데이</b>[남기자의 체헐리즘] 72세 할머니 통장에, '첫 월급'이 들어왔다</p></li>
+        <li><span class="cap">2020</span><p><b>SK SOVAC 2020</b>사회혁신인재 사업 방송 출연</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 개로만족 · 스브스뉴스 -->
+<section class="scene black" data-nav="work">
+  <div class="meta">
+    <div><p class="cap">05 · 개로만족 · 방송</p><p class="word">ON AIR</p></div>
+    <p class="cap right">2021.02.28</p>
+  </div>
+  <div class="main">
+    <h2>스브스뉴스가<br>담아 간 하루.</h2>
+    <p class="story">할머니 셰프님들이 간식을 만드는 주방과 제 인터뷰가 영상에 담겼어요. 광고가 아닌데도 28만 번 넘게 재생됐고, 댓글에는 이런 일자리가 더 많아지면 좋겠다는 응원이 많았습니다. 우리가 하려던 이야기를 가장 잘 전해 준 영상이에요.</p>
+  </div>
+  <div class="side">
+    <button class="video" type="button" data-yt="8yPUZSuxDJk" aria-label="스브스뉴스 영상 재생">
+      <img src="https://i.ytimg.com/vi/8yPUZSuxDJk/maxresdefault.jpg" alt="스브스뉴스 영상 첫 장면" loading="lazy">
+      <span class="play" aria-hidden="true"></span>
+    </button>
+    <div class="facts">
+      <div class="fact"><span class="cap">Title</span><strong>손주 간식 만들던 할머니들이 갖게 된 새 직업의 정체</strong></div>
+      <div class="fact"><span class="cap">Channel</span><strong>SBS 스브스뉴스</strong></div>
+      <div class="fact"><span class="cap">Views</span><strong>28만 회 이상</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- 개로만족 · 파트너십 -->
+<section class="scene light list" data-nav="work">
+  <div class="meta">
+    <div><p class="cap">05 · 개로만족 · 파트너십</p><p class="word">PARTNERS</p></div>
+  </div>
+  <div class="main">
+    <div class="list-head">
+      <h2>함께 손잡고<br>일하기.</h2>
+      <p class="story">노인 인력 기관과 손잡아 채용과 교육을 안정적으로 이어 갔고, 제품을 알리려고 여러 브랜드와 협업 프로모션을 했어요. 협업 아이디어를 내고, 만나고, 계약하는 일을 직접 했습니다.</p>
+    </div>
+    <div class="items three plain">
+      <div>
+        <span class="cap kind">기관</span>
+        <ul>
+          <li><p>인천 동구노인인력개발센터 <em>사업 인수</em></p></li>
+          <li><p>서울시50플러스센터 성북 <em>일활동 지원사업</em></p></li>
+          <li><p>동대문시니어클럽 <em>노인일자리사업</em></p></li>
+          <li><p>대한노인회 동대문구지회 <em>노인일자리사업</em></p></li>
+          <li><p>서울시 반려인능력시험</p></li>
+          <li><p>유기동물 보호소 · 봉사단체 <em>정기 후원</em></p></li>
+        </ul>
+      </div>
+      <div>
+        <span class="cap kind">기업 · 브랜드</span>
+        <ul>
+          <li><p>THE BIG ISSUE</p></li>
+          <li><p>SHINING LAB</p></li>
+          <li><p>PEO:PET</p></li>
+          <li><p>Jelly PET</p></li>
+          <li><p>HEALING LIFE</p></li>
+          <li><p>SK</p></li>
+        </ul>
+      </div>
+      <div>
+        <span class="cap kind">판매 · 홍보</span>
+        <ul>
+          <li><p>공식몰 · 네이버 스토어 · 오픈마켓</p></li>
+          <li><p>애견카페 · 애견호텔 · 애견유치원 납품</p></li>
+          <li><p>가수 · 배우 · 유튜버와 협업 프로모션</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 개로만족 · 출강 -->
+<section class="scene maroon" data-nav="work">
+  <div class="meta">
+    <div><p class="cap">05 · 개로만족 · 출강</p><p class="word">TALKS</p></div>
+    <p class="cap right">2021 — 2022</p>
+  </div>
+  <div class="main">
+    <h2>배운 것을<br>강의로 나누기.</h2>
+    <p class="story">창업하며 배운 것을 나누고 싶어서 강의를 했어요. 문제 정의부터 시장 분석, 사업 모델, MVP 테스트, 성장까지 제가 겪은 순서대로 이야기했습니다. 준비하면서 제 경험을 다시 정리하게 돼서 저한테도 공부가 됐어요.</p>
+  </div>
+  <div class="side">
+    <div class="pair">
+      <img src="assets/lecture-1.jpg" alt="강단에서 강의하는 모습" loading="lazy">
+      <img src="assets/lecture-2.jpg" alt="강의실에서 발표 자료를 보는 학생들" loading="lazy">
+    </div>
+    <div class="items one">
+      <ul>
+        <li><span class="cap">2022</span><p>서울대학교 자유전공학부 '전공설계2' 창업 특강</p></li>
+        <li><span class="cap">2022</span><p>사단법인 유쾌한반란 Chachacha 기업가 특강</p></li>
+        <li><span class="cap">2021-2022</span><p>인액터스 한국외대 신입 학회원 교육 특강</p></li>
+        <li><span class="cap">2021-2022</span><p>인액터스코리아 ETC 특강</p></li>
+        <li><span class="cap">2021-2022</span><p>50플러스센터 펫푸드 셰프 양성 정규 강좌</p></li>
+        <li><span class="cap">2021</span><p>한국외대 축제 Jobis 강연</p></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- 일하는 방식 -->
@@ -577,6 +777,18 @@
     links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + key); });
   }
   setActive(0);
+
+  [].slice.call(document.querySelectorAll(".video")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + btn.getAttribute("data-yt") + "?autoplay=1&rel=0";
+      f.title = "스브스뉴스 영상";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      btn.innerHTML = "";
+      btn.appendChild(f);
+    });
+  });
 
   document.getElementById("gateBtn").addEventListener("click", function () {
     if (INTERNAL_URL) { window.location.href = INTERNAL_URL; return; }
