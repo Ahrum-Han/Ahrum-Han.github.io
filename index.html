@@ -157,6 +157,7 @@
   .items { margin-top: clamp(16px, 3vh, 36px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 3.4vw, 64px); }
   .items.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .items.one { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .items.sub { margin-top: clamp(16px, 2.8vh, 28px); }
   .items .kind { display: block; padding-bottom: 12px; color: var(--hl); }
   .items li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: clamp(5px, .95vh, 11px) 0; border-top: 1px solid var(--line); font-size: clamp(13.5px, 1vw, 16.5px); font-weight: 500; letter-spacing: -.025em; line-height: 1.42; }
   .items li:last-child { border-bottom: 1px solid var(--line); }
@@ -187,12 +188,12 @@
   /* ---------- hero ---------- */
   /* 사진 배경색에 맞춘 밝은 표지 */
   .hero {
-    --fg: var(--ink); --line: rgba(10, 13, 17, .2); --dim: rgba(10, 13, 17, .56); --hl: #1b3bff; --bar-bg: rgba(211, 217, 226, .5);
+    --fg: var(--ink); --line: rgba(10, 13, 17, .24); --dim: rgba(10, 13, 17, .7); --hl: #1b3bff; --bar-bg: rgba(185, 192, 204, .55);
     grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
-    background: linear-gradient(180deg, #d3d9e2 0%, #cbd0db 48%, #aeb4c0 100%);
+    background: rgb(185, 192, 204) url("assets/cover-bg.png") 0 var(--bar) / 100% calc(100% - var(--bar)) no-repeat;
   }
-  .hero .photo { position: absolute; top: 0; right: 0; bottom: 0; width: 50vw; }
-  .hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
+  .hero .photo { position: absolute; top: var(--bar); right: 0; bottom: 0; aspect-ratio: 2 / 3; max-width: 52vw; }
+  .hero .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%), linear-gradient(180deg, transparent 0%, #000 9%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 6%), linear-gradient(180deg, transparent 0%, #000 9%); mask-composite: intersect; }
   .hero .text { position: relative; z-index: 2; width: min(100%, 43vw); align-self: end; }
   .who { display: flex; align-items: baseline; gap: 14px; }
   .who b { font-size: clamp(30px, 3vw, 54px); font-weight: 700; letter-spacing: -.045em; line-height: 1.1; }
@@ -270,10 +271,10 @@
     .items li { font-size: 14.5px; padding: 9px 0; grid-template-columns: 78px minmax(0, 1fr); }
     .items > ul + ul li:first-child { border-top: 0; }
 
-    .hero { align-content: start; padding-top: 0; background: #cbd0db; }
-    .hero .photo { position: relative; top: auto; right: auto; bottom: auto; width: auto; margin: 0 calc(var(--px) * -1); height: 52svh; min-height: 320px; }
-    .hero .photo img { object-position: 50% 24%; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
-    .hero .text { width: auto; margin-top: -18px; align-self: start; }
+    .hero { align-content: start; padding-top: 0; background: rgb(199, 203, 215); }
+    .hero .photo { position: relative; top: auto; right: auto; bottom: auto; width: auto; aspect-ratio: auto; max-width: none; margin: 0 calc(var(--px) * -1); height: 54svh; min-height: 320px; }
+    .hero .photo img { object-position: 50% 16%; -webkit-mask-image: none; mask-image: none; }
+    .hero .text { width: auto; margin-top: 24px; align-self: start; }
     .who b { font-size: 32px; }
     .say { font-size: 21px; }
     .bio { font-size: 15px; }
@@ -386,6 +387,7 @@
       <div class="fact"><span class="cap">Shipped</span><strong>카페 전면 피드화 · 가입 유도 개선 · 카페 추천</strong></div>
       <div class="fact"><span class="cap">Campaign</span><strong>월간 카페플레이리스트, 매월 100개 카페 지원</strong></div>
       <div class="fact"><span class="cap">New</span><strong>N플리마켓 상품 등록 · 상세 기획</strong></div>
+      <div class="fact"><span class="cap">Award</span><strong>2024 사내 데이터 분석 플랫폼 우수 사용자 (부문 600여 명 중 10명)</strong></div>
     </div>
   </div>
 </section>
@@ -592,7 +594,7 @@
 <section class="scene maroon" data-nav="work">
   <div class="meta">
     <div><p class="cap">05 · 개로만족 · 출강</p><p class="word">TALKS</p></div>
-    <p class="cap right">2021 — 2022</p>
+    <p class="cap right">2021 — 2022 · 강연 20회 이상</p>
   </div>
   <div class="main">
     <h2>배운 것을<br>강의로 나누기.</h2>
@@ -649,7 +651,17 @@
       <div class="fact"><span class="cap">Bot</span><strong>직접 만든 리서치 봇, 8개월째 매일 발송</strong></div>
       <div class="fact"><span class="cap">Analysis</span><strong>설문 1,600여 건 · 라이브 방송 150시간</strong></div>
       <div class="fact"><span class="cap">Study</span><strong>기획자 대상 Claude Code 교육 4회</strong></div>
-      <div class="fact"><span class="cap">Talks</span><strong>사내 밋업 발표 5회</strong></div>
+    </div>
+    <div class="items one press sub">
+      <span class="cap kind">발표 · 수상</span>
+      <ul>
+        <li><span class="cap">2026</span><p>AI로 설문조사 분석부터 인터랙티브 리포트 제작까지 <em>네이버 전사 Tech Meetup</em></p></li>
+        <li><span class="cap">2026</span><p>매일 출근하면 와 있는 경쟁사 · 트렌드 리포트 <em>네이버 전사 Tech Meetup</em></p></li>
+        <li><span class="cap">2026</span><p>데이터로 서비스를 읽고 다음 방향 짚어보기 <em>네이버 전사 제품 분석 Meetup</em></p></li>
+        <li><span class="cap">2026</span><p>기획자의 트렌드 리서치 업무, 슬랙봇으로 자동화 <em>부문 meet-up</em></p></li>
+        <li><span class="cap">2026</span><p>AI로 스트리머 방송과 카페 들여다보기 <em>부문 AI meet-up</em></p></li>
+        <li><span class="cap">2024</span><p>IT 커뮤니티 연합 해커톤 '유니톤' <em>대상</em></p></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -674,44 +686,24 @@
   </div>
 </section>
 
-<!-- 기록 -->
-<section class="scene wide" id="record" data-nav="how">
+<!-- 학력과 언어 -->
+<section class="scene" id="record" data-nav="how">
   <div class="meta">
-    <div><p class="cap">09 · 기록</p><p class="word">MORE</p></div>
+    <div><p class="cap">09 · 학력과 언어</p><p class="word">BASICS</p></div>
   </div>
   <div class="main">
-    <h2>그 밖의 기록.</h2>
-    <div class="cols">
-      <div>
-        <span class="cap kind">Talks</span>
-        <ul>
-          <li>AI로 설문조사 분석부터 인터랙티브 리포트 제작까지<span>2026 · 네이버 전사 Tech Meetup</span></li>
-          <li>매일 출근하면 와 있는 경쟁사 · 트렌드 리포트<span>2026 · 네이버 전사 Tech Meetup</span></li>
-          <li>데이터로 서비스를 읽고 다음 방향 짚어보기<span>2026 · 네이버 전사 제품 분석 Meetup</span></li>
-          <li>AI로 스트리머 방송과 카페 들여다보기<span>2026 · 부문 AI meet-up</span></li>
-          <li>스타트업 · 창업 강연 20회 이상<span>2019 — 2022</span></li>
-        </ul>
-      </div>
-      <div>
-        <span class="cap kind">Awards</span>
-        <ul>
-          <li>사내 데이터 분석 플랫폼 우수 사용자<span>2024 · 부문 600여 명 중 10명</span></li>
-          <li>IT 커뮤니티 연합 해커톤 '유니톤' 대상<span>2024</span></li>
-          <li>현대차정몽구재단 H-온드림 펠로 기업<span>2021</span></li>
-          <li>인액터스코리아 National Competition 우승<span>2020</span></li>
-          <li>보건복지부 노인일자리 지원사업 3년 연속 선정<span>2019 — 2021</span></li>
-        </ul>
-      </div>
-      <div>
-        <span class="cap kind">Basics</span>
-        <ul>
-          <li>한국외국어대학교<span>스칸디나비아어과 · 경영학과 · 2018 — 2023</span></li>
-          <li>대일외국어고등학교<span>중국어과 · 2014 — 2017</span></li>
-          <li>영어<span>업무 소통 가능 · OPIc AL</span></li>
-          <li>스웨덴어 · 중국어<span>초급</span></li>
-          <li>GAIQ<span>Google Analytics Individual Qualification</span></li>
-        </ul>
-      </div>
+    <h2>학력과 언어.</h2>
+  </div>
+  <div class="side">
+    <div class="items one">
+      <ul>
+        <li><span class="cap">2018-2023</span><p>한국외국어대학교 <em>스칸디나비아어과 · 경영학과</em></p></li>
+        <li><span class="cap">2014-2017</span><p>대일외국어고등학교 <em>중국어과</em></p></li>
+        <li><span class="cap">English</span><p>업무 소통 가능 <em>OPIc AL</em></p></li>
+        <li><span class="cap">Swedish</span><p>초급</p></li>
+        <li><span class="cap">Chinese</span><p>초급</p></li>
+        <li><span class="cap">GAIQ</span><p>Google Analytics Individual Qualification</p></li>
+      </ul>
     </div>
   </div>
 </section>
